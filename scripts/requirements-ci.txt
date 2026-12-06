@@ -1,6 +1,6 @@
 ruff==0.16.10
 mypy==2.4.1
-PyYAML==6.0.3
+PyYAML==6.0.4
 types-PyYAML==6.0.12.20261122
 pip-audit==2.10.1
 zizmor==1.33.1

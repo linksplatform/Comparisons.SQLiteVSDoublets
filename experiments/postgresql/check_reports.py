@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from benchmark_report import validate  # noqa: E402
 from ci_process import executable  # noqa: E402
 
-BENCHMARK = ROOT / "csharp/SQLiteVSDoublets/bin/Release/net10.0/sqlite-vs-doublets.dll"
+BENCHMARK = ROOT / "csharp/SQLiteVSDoublets/bin/Release/net11.0/sqlite-vs-doublets.dll"
 VARIABLE = "POSTGRESQL_CONNECTION_STRING"
 VARIANTS = "SQLite_Memory,SQLite_File,PostgreSQL_EFCore"
 

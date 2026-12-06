@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-BENCHMARK = ROOT / "csharp/SQLiteVSDoublets/bin/Release/net10.0/sqlite-vs-doublets.dll"
+BENCHMARK = ROOT / "csharp/SQLiteVSDoublets/bin/Release/net11.0/sqlite-vs-doublets.dll"
 VARIANTS = ("SQLite_Memory", "SQLite_File", "SystemDataSQLite_Memory", "SystemDataSQLite_File")
 OPERATIONS = {
     "links": {

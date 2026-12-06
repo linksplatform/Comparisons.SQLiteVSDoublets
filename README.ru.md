@@ -80,7 +80,7 @@ PostgreSQL в том же задании, что и остальные вари�
 ```bash
 docker run -d --name benchmark-postgres -p 127.0.0.1:5432:5432 \
   -e POSTGRES_USER=benchmark -e POSTGRES_PASSWORD=benchmark \
-  -e POSTGRES_DB=benchmark postgres:18.3
+  -e POSTGRES_DB=benchmark postgres:19.0
 export POSTGRESQL_CONNECTION_STRING='Host=127.0.0.1;Database=benchmark;Username=benchmark;Password=benchmark'
 dotnet run -c Release --project csharp/SQLiteVSDoublets -- \
   objects 64 1000 --repetitions 3 \

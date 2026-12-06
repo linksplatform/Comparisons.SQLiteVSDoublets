@@ -6,9 +6,9 @@ on:
     - cron: '17 4 * * 1'
   push:
     branches: [main]
-    paths: ['**/Cargo.toml', '**/Cargo.lock', '**/*.csproj', 'csharp/global.json', 'scripts/requirements*.txt', 'scripts/audit_dotnet.py', '.github/workflows/dependencies.yml', '.github/actions/**', 'scripts/check_pipeline_status.py', 'scripts/ci_process.py', 'scripts/workflow_yaml.py']
+    paths: ['**/Cargo.toml', '**/Cargo.lock', '**/*.csproj', 'global.json', 'Directory.Build.props', 'Directory.Packages.props', '**/packages*.lock.json', '.python-version', 'rust-toolchain.toml', 'scripts/requirements*.txt', 'scripts/audit_dotnet.py', '.github/workflows/dependencies.yml', '.github/actions/**', 'scripts/check_pipeline_status.py', 'scripts/ci_process.py', 'scripts/workflow_yaml.py']
   pull_request:
-    paths: ['**/Cargo.toml', '**/Cargo.lock', '**/*.csproj', 'csharp/global.json', 'scripts/requirements*.txt', 'scripts/audit_dotnet.py', '.github/workflows/dependencies.yml', '.github/actions/**', 'scripts/check_pipeline_status.py', 'scripts/ci_process.py', 'scripts/workflow_yaml.py']
+    paths: ['**/Cargo.toml', '**/Cargo.lock', '**/*.csproj', 'global.json', 'Directory.Build.props', 'Directory.Packages.props', '**/packages*.lock.json', '.python-version', 'rust-toolchain.toml', 'scripts/requirements*.txt', 'scripts/audit_dotnet.py', '.github/workflows/dependencies.yml', '.github/actions/**', 'scripts/check_pipeline_status.py', 'scripts/ci_process.py', 'scripts/workflow_yaml.py']
 
 permissions:
   contents: read
@@ -19,50 +19,54 @@ concurrency:
 
 jobs:
   audit:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
       - uses: ./.github/actions/prepare-ci # zizmor: ignore[self-repository] actionlint 1.7.12 lacks $/ syntax
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: '3.13'
-      - run: python -m pip install pip-audit==2.10.1
+          python-version-file: .python-version
+      - run: python -m pip install -c scripts/requirements-ci.txt pip-audit
       - run: pip-audit -r scripts/requirements.txt -r scripts/requirements-ci.txt
-      - uses: dtolnay/rust-toolchain@89b12181fb390509a0842a86cc55eeb8eb928c1d # stable
-        with:
-          toolchain: stable
-      - run: cargo install cargo-audit --version 0.22.2 --locked
+      - name: Install cargo-audit
+        run: |
+          archive="$RUNNER_TEMP/cargo-audit.tgz"
+          curl --fail --silent --show-error --location \
+            https://github.com/rustsec/rustsec/releases/download/cargo-audit/v0.23.0/cargo-audit-x86_64-unknown-linux-gnu-v0.23.0.tgz \
+            --output "$archive"
+          echo "b77993532b253fcbf550996d7716465ec3d734d4e74e7f87bfb65a19add0fb59  $archive" | sha256sum --check
+          tar -xzf "$archive" -C "$RUNNER_TEMP" --strip-components=1 --wildcards '*/cargo-audit'
       - name: Audit every Rust dependency tree
         run: |
           while IFS= read -r lockfile; do
-            cargo audit --file "$lockfile" --deny warnings
+            "$RUNNER_TEMP/cargo-audit" audit --file "$lockfile" --deny warnings
           done < <(git ls-files '**/Cargo.lock')
-      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          global-json-file: csharp/global.json
+          global-json-file: global.json
       - run: python scripts/audit_dotnet.py
 
   pipeline-status:
     name: Pipeline Status
     needs: [audit]
     if: ${{ !cancelled() }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     defaults:
       run:
         working-directory: .
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: '3.13'
-      - run: python -m pip install PyYAML==6.0.3
+          python-version-file: .python-version
+      - run: python -m pip install -c scripts/requirements-ci.txt PyYAML
       - name: Check terminal status
         env:
           NEEDS_JSON: ${{ toJSON(needs) }}

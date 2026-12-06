@@ -26,7 +26,7 @@ def main():
             if row["language"] == "rust"
             else [
                 executable("dotnet"),
-                str(ROOT / "csharp/SQLiteVSDoublets/bin/Release/net10.0/sqlite-vs-doublets.dll"),
+                str(ROOT / "csharp/SQLiteVSDoublets/bin/Release/net11.0/sqlite-vs-doublets.dll"),
             ]
         )
         output = OUT / ci.filename(row)

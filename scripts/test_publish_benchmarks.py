@@ -109,7 +109,7 @@ class PublicationTests(unittest.TestCase):
         ):
             run.side_effect = lambda args, **kw: (
                 subprocess.CompletedProcess(args, 0)
-                if Path(args[0]).name in ("npx", "npx.cmd")
+                if Path(args[0]).name in ("npm", "npm.cmd")
                 else actual_run(args, **kw)
             )
             publish.publish(self.inputs, [1000], self.sha)

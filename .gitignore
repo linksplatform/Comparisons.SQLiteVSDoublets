@@ -24,3 +24,6 @@ obj/
 /dev/log/issues/110/pulls/111/research/
 /dev/log/issues/110/pulls/111/templates/
 /dev/log/issues/110/pulls/111/validation/
+
+# Node.js development tools
+node_modules/

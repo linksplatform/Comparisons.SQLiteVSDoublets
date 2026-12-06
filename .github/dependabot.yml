@@ -3,6 +3,8 @@ updates:
 - package-ecosystem: nuget
   directories:
     - "/csharp"
+    - "/csharp/SQLiteVSDoublets"
+    - "/csharp/SQLiteVSDoublets.Tests"
     - "/experiments/csharp_objects_profile"
     - "/experiments/csharp_split_linked_list"
     - "/experiments/csharp_tree_delete"
@@ -30,7 +32,27 @@ updates:
   cooldown:
     default-days: 7
 - package-ecosystem: pip
-  directory: "/scripts"
+  directories:
+    - "/"
+    - "/scripts"
+  schedule:
+    interval: weekly
+  cooldown:
+    default-days: 7
+- package-ecosystem: dotnet-sdk
+  directory: "/"
+  schedule:
+    interval: weekly
+  cooldown:
+    default-days: 7
+- package-ecosystem: pre-commit
+  directory: "/"
+  schedule:
+    interval: weekly
+  cooldown:
+    default-days: 7
+- package-ecosystem: npm
+  directory: "/"
   schedule:
     interval: weekly
   cooldown:

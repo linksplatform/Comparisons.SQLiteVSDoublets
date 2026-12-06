@@ -1,5 +1,5 @@
 [tool.ruff]
-target-version = "py313"
+target-version = "py315"
 line-length = 110
 include = ["scripts/**/*.py", "experiments/**/*.py"]
 
@@ -10,3 +10,20 @@ select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
 files = ["scripts"]
 check_untyped_defs = true
 ignore_missing_imports = true
+
+[project]
+name = "sqlite-vs-doublets-scripts"
+version = "0.1.0"
+requires-python = ">=3.15"
+dependencies = ["matplotlib>=3.11.2"]
+
+[dependency-groups]
+ci = [
+    "bandit>=1.9.4",
+    "mypy>=2.4.1",
+    "pip-audit>=2.10.1",
+    "PyYAML>=6.0.4",
+    "ruff>=0.17.6",
+    "types-PyYAML>=6.0.12.20261206",
+    "zizmor>=1.33.1",
+]

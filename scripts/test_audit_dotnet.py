@@ -1,6 +1,5 @@
 """The NuGet audit covers the locked graphs, including the native library probe."""
 
-import subprocess
 import unittest
 from unittest.mock import patch
 
@@ -18,16 +17,18 @@ class AuditTests(unittest.TestCase):
             )
             self.assertTrue(call.kwargs["check"])
         probe_calls = [
-            call.args[0] for call in run.call_args_list if "system_data_sqlite.csproj" in call.args[0][4]
+            call.args[0] for call in run.call_args_list if "system_data_sqlite.csproj" in call.args[0][5]
         ]
         self.assertEqual(len(probe_calls), 2)
         self.assertNotIn("-p:IncludeNativeSQLite=false", probe_calls[0])
         self.assertIn("-p:IncludeNativeSQLite=false", probe_calls[1])
 
-    @patch.object(audit_dotnet.subprocess, "run", side_effect=subprocess.CalledProcessError(1, "dotnet"))
+    @patch.object(
+        audit_dotnet.subprocess, "run", side_effect=audit_dotnet.subprocess.CalledProcessError(1, "dotnet")
+    )
     @patch.object(audit_dotnet, "executable", return_value="dotnet")
     def test_restore_failure_fails_the_audit(self, _resolve, _run):
-        with self.assertRaises(subprocess.CalledProcessError):
+        with self.assertRaises(audit_dotnet.subprocess.CalledProcessError):
             audit_dotnet.main()
 
 

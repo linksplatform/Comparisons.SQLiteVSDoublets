@@ -7,9 +7,9 @@ tests. Documentation and Python changes have their own validation workflow.
 
 ## Local checks
 
-Use the SDK from `csharp/global.json`, stable Rust, Python 3.13 or later, and Node.js
-for Markdown and secret checks. Create a virtual environment before installing
-the Python tools:
+Use the versions in `global.json`, `rust-toolchain.toml`, `.python-version`,
+and `.node-version`. The `packageManager` field in `package.json` pins npm.
+Create a virtual environment before installing the Python tools.
 
 ```sh
 python -m venv .venv
@@ -31,13 +31,14 @@ dotnet format whitespace csharp/SQLiteVSDoublets.slnx --verify-no-changes
 dotnet build csharp/SQLiteVSDoublets.slnx -c Release -warnaserror
 (cd csharp && dotnet test --project SQLiteVSDoublets.Tests -c Release \
   --no-build -- --timeout 10m)
-npx --yes markdownlint-cli@0.49.1 README.md README.ru.md CONTRIBUTING.md
+npm ci --ignore-scripts
+npm exec --offline -- markdownlint README.md README.ru.md CONTRIBUTING.md
 ```
 
 Workflow validation also runs actionlint with ShellCheck and zizmor. The pinned
-actionlint container command is in `.github/workflows/quality.yml`. Run both
-zizmor commands from that workflow locally when changing automation. Optional
-pre-commit hooks are configured in `.pre-commit-config.yaml`.
+actionlint and ShellCheck downloads are in `.github/workflows/quality.yml`.
+Run both zizmor commands from that workflow locally when changing automation.
+Optional pre-commit hooks are configured in `.pre-commit-config.yaml`.
 
 ## Dependencies and diagnostics
 
@@ -45,10 +46,16 @@ Language workflows also verify formatting in every Rust and C# experiment;
 the Python formatting commands cover all experiment scripts.
 
 The dependency workflow audits Python, every committed Rust lockfile (including
-experiments), and direct and transitive NuGet packages weekly and on relevant
+experiments), all NuGet packages, and the Node.js tools weekly and on relevant
 changes. Run `pip-audit -r scripts/requirements.txt -r scripts/requirements-ci.txt`,
-`cargo audit --file <Cargo.lock> --deny warnings`, and
-`python scripts/audit_dotnet.py` locally with the workflow tool versions.
+`cargo audit --file <Cargo.lock> --deny warnings`,
+`python scripts/audit_dotnet.py`, and `npm audit --package-lock-only` locally
+with the workflow tool versions. NuGet versions shared by the tests, benchmarks,
+and experiments are managed in `Directory.Packages.props`.
+
+Dependabot auto-merge requires **Allow auto-merge** in repository settings and
+at least one required status check on the target branch. The workflow reports
+the missing setting when a patch or minor update cannot be queued.
 
 Benchmark inputs are bounded to ten million links and one million objects,
 with at most 32 requested sizes (256 jobs). The

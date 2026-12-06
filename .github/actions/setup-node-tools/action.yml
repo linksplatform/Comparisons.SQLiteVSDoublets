@@ -1,0 +1,13 @@
+name: Set up Node.js development tools
+description: Install the pinned Node.js, npm and development dependencies
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: .node-version
+        package-manager-cache: false
+    - run: npm install --global --no-audit --no-fund "$(node -p 'require("./package.json").packageManager')"
+      shell: bash
+    - run: npm ci --ignore-scripts --no-audit --no-fund
+      shell: bash

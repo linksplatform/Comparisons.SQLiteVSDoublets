@@ -44,6 +44,15 @@ def publish(directory, sizes, sha, branch="main", verbose=False):
             "rust",
             "csharp",
             "scripts",
+            "Directory.Build.props",
+            "Directory.Packages.props",
+            "global.json",
+            "rust-toolchain.toml",
+            "pyproject.toml",
+            ".python-version",
+            ".node-version",
+            "package.json",
+            "package-lock.json",
             ".github/workflows/benchmarks.yml",
             cwd=root,
         ).stdout.strip()
@@ -68,9 +77,19 @@ def publish(directory, sizes, sha, branch="main", verbose=False):
                         benchmark_report.replace_section(readme.read_text(encoding="utf-8"), text),
                         encoding="utf-8",
                     )
-                subprocess.run(  # nosec B603 # fixed versioned Markdown tool and document names, no shell.
-                    [executable("npx"), "--yes", "markdownlint-cli@0.49.1", "README.md", "README.ru.md"],
-                    cwd=worktree,
+                subprocess.run(  # nosec B603 # locked Markdown tool and generated document paths, no shell.
+                    [
+                        executable("npm"),
+                        "exec",
+                        "--offline",
+                        "--",
+                        "markdownlint",
+                        "--config",
+                        str(worktree / ".markdownlint.json"),
+                        str(worktree / "README.md"),
+                        str(worktree / "README.ru.md"),
+                    ],
+                    cwd=root,
                     check=True,
                 )
                 git("add", "README.md", "README.ru.md", "docs/benchmarks", cwd=worktree)

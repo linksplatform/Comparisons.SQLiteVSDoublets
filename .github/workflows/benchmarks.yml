@@ -3,9 +3,9 @@ name: Benchmarks
 on:
   push:
     branches: [main]
-    paths: ['rust/**', 'csharp/**', 'scripts/**', 'pyproject.toml', '.github/actions/**', '.github/workflows/benchmarks.yml', '.markdownlint.json']
+    paths: ['rust/**', 'csharp/**', 'scripts/**', 'pyproject.toml', '.python-version', '.node-version', 'package.json', 'package-lock.json', 'global.json', 'Directory.Build.props', 'Directory.Packages.props', 'rust-toolchain.toml', '.github/actions/**', '.github/workflows/benchmarks.yml', '.markdownlint.json']
   pull_request:
-    paths: ['rust/**', 'csharp/**', 'scripts/**', 'pyproject.toml', '.github/actions/**', '.github/workflows/benchmarks.yml', '.markdownlint.json']
+    paths: ['rust/**', 'csharp/**', 'scripts/**', 'pyproject.toml', '.python-version', '.node-version', 'package.json', 'package-lock.json', 'global.json', 'Directory.Build.props', 'Directory.Packages.props', 'rust-toolchain.toml', '.github/actions/**', '.github/workflows/benchmarks.yml', '.markdownlint.json']
   workflow_dispatch:
     inputs:
       sizes:
@@ -26,7 +26,7 @@ env:
 jobs:
   report-tests:
     name: Report script tests and benchmark plan
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     concurrency:
       group: check-${{ github.workflow }}-${{ github.ref }}-report-tests
@@ -37,18 +37,19 @@ jobs:
       tree: ${{ steps.plan.outputs.tree }}
       base: ${{ steps.prepare.outputs.base-sha || github.sha }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
       - uses: ./.github/actions/prepare-ci # zizmor: ignore[self-repository] actionlint 1.7.12 lacks $/ syntax
         id: prepare
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: '3.13'
-      - run: pip install -r scripts/requirements.txt PyYAML==6.0.3
+          python-version-file: .python-version
+      - uses: ./.github/actions/setup-node-tools # zizmor: ignore[self-repository] actionlint 1.7.12 lacks $/ syntax
+      - run: python -m pip install -r scripts/requirements.txt -c scripts/requirements-ci.txt PyYAML
       - run: python -m unittest discover -s scripts -v
-      - run: npx --yes markdownlint-cli@0.49.1 README.md README.ru.md
+      - run: npm exec --offline -- markdownlint README.md README.ru.md
       - name: Validate sizes and emit matrix
         id: plan
         env:
@@ -65,7 +66,7 @@ jobs:
   benchmark:
     name: ${{ matrix.language }} ${{ matrix.category }} ${{ matrix.bits }} bit ${{ matrix.size }}
     needs: report-tests
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 355
     concurrency:
       group: check-${{ github.workflow }}-${{ github.ref }}-${{ matrix.language }}-${{ matrix.category }}-${{ matrix.bits }}-${{ matrix.size }}
@@ -75,7 +76,7 @@ jobs:
       matrix: ${{ fromJSON(needs.report-tests.outputs.matrix) }}
     services:
       postgres:
-        image: ${{ matrix.language == 'csharp' && matrix.category == 'objects' && 'postgres:18.3@sha256:7e32e9833a6fb1c92c32552794cb6ed569d51b445a54907d35fc112ef39684db' || '' }}
+        image: ${{ matrix.language == 'csharp' && matrix.category == 'objects' && 'postgres:19.0@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e' || '' }}
         env:
           POSTGRES_USER: benchmark
           POSTGRES_PASSWORD: benchmark
@@ -90,28 +91,29 @@ jobs:
       RUST_BACKTRACE: ${{ inputs.verbose && 'full' || '0' }}
       POSTGRESQL_CONNECTION_STRING: ${{ matrix.language == 'csharp' && matrix.category == 'objects' && 'Host=127.0.0.1;Database=benchmark;Username=benchmark;Password=benchmark' || '' }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
       - uses: ./.github/actions/prepare-ci # zizmor: ignore[self-repository] actionlint 1.7.12 lacks $/ syntax
         with:
           base-sha: ${{ needs.report-tests.outputs.base }}
-      - if: matrix.language == 'rust'
-        uses: dtolnay/rust-toolchain@89b12181fb390509a0842a86cc55eeb8eb928c1d # stable
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          toolchain: stable
+          python-version-file: .python-version
       - if: matrix.language == 'rust'
-        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        run: rustc --version
+      - if: matrix.language == 'rust'
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: rust
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - if: matrix.language == 'rust'
         run: cargo build --locked --release --manifest-path rust/Cargo.toml
       - if: matrix.language == 'csharp'
-        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          global-json-file: csharp/global.json
+          global-json-file: global.json
       - if: matrix.language == 'csharp'
         run: dotnet build -c Release -warnaserror csharp/SQLiteVSDoublets
       - name: Benchmark
@@ -122,7 +124,7 @@ jobs:
             benchmark=(rust/target/release/sqlite-vs-doublets)
             toolchain="$(rustc --version)"
           else
-            benchmark=(dotnet csharp/SQLiteVSDoublets/bin/Release/net10.0/sqlite-vs-doublets.dll)
+            benchmark=(dotnet run --project csharp/SQLiteVSDoublets -c Release --no-build --)
             toolchain=".NET SDK $(dotnet --version)"
           fi
           "${benchmark[@]}" "$CATEGORY" "$BITS" "$SIZE" \
@@ -135,8 +137,8 @@ jobs:
             --arg date "$(date -u +%Y-%m-%d)" --arg machine "$machine" \
             '. + {run_url: $run_url, source_sha: $source_sha, tree_sha: $tree_sha, date: $date, machine: $machine}' \
             "$RUNNER_TEMP/measured.json" > "results/$name.json"
-          python3 scripts/benchmark_provenance.py "results/$name.json" --toolchain "$toolchain"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+          python scripts/benchmark_provenance.py "results/$name.json" --toolchain "$toolchain"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: results-${{ env.NAME }}
           path: results/${{ env.NAME }}.json
@@ -147,7 +149,7 @@ jobs:
     name: Report
     needs: [report-tests, benchmark]
     if: ${{ !cancelled() && needs.report-tests.result == 'success' && needs.benchmark.result == 'success' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     concurrency:
       group: check-${{ github.workflow }}-${{ github.ref }}-report
@@ -157,15 +159,16 @@ jobs:
       EXPECTED_TREE: ${{ needs.report-tests.outputs.tree }}
       CI_VERBOSE: ${{ inputs.verbose && 'true' || 'false' }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: '3.13'
+          python-version-file: .python-version
+      - uses: ./.github/actions/setup-node-tools # zizmor: ignore[self-repository] actionlint 1.7.12 lacks $/ syntax
       - run: pip install -r scripts/requirements.txt
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: results-*
           merge-multiple: true
@@ -181,14 +184,14 @@ jobs:
           python scripts/benchmark_report.py "$RUNNER_TEMP/results" >> "$GITHUB_STEP_SUMMARY"
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
             python scripts/benchmark_report.py "$RUNNER_TEMP/results" --readme README.md --readme README.ru.md
-            npx --yes markdownlint-cli@0.49.1 README.md README.ru.md
+            npm exec --offline -- markdownlint README.md README.ru.md
           fi
 
   publish:
     name: Publish benchmark results
     needs: [report-tests, report]
     if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.report.result == 'success' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     permissions:
       contents: write
@@ -200,15 +203,16 @@ jobs:
       EXPECTED_TREE: ${{ needs.report-tests.outputs.tree }}
       CI_VERBOSE: ${{ inputs.verbose && 'true' || 'false' }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: '3.13'
+          python-version-file: .python-version
+      - uses: ./.github/actions/setup-node-tools # zizmor: ignore[self-repository] actionlint 1.7.12 lacks $/ syntax
       - run: pip install -r scripts/requirements.txt
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: results-*
           merge-multiple: true
@@ -229,19 +233,19 @@ jobs:
     name: Pipeline Status
     needs: [report-tests, benchmark, report, publish]
     if: ${{ !cancelled() }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     defaults:
       run:
         working-directory: .
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: '3.13'
-      - run: python -m pip install PyYAML==6.0.3
+          python-version-file: .python-version
+      - run: python -m pip install -c scripts/requirements-ci.txt PyYAML
       - name: Check terminal status
         env:
           NEEDS_JSON: ${{ toJSON(needs) }}

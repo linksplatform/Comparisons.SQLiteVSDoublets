@@ -9,7 +9,7 @@ size=${2:-1000}
 dotnet build -c Release csharp/SQLiteVSDoublets > /dev/null
 for run in 1 2; do
   start=$SECONDS
-  dotnet csharp/SQLiteVSDoublets/bin/Release/net10.0/sqlite-vs-doublets.dll "$category" 64 "$size" \
+  dotnet csharp/SQLiteVSDoublets/bin/Release/net11.0/sqlite-vs-doublets.dll "$category" 64 "$size" \
     --output "/tmp/warm-up-$run.json" --directory /tmp/warm-up-storage 2> /dev/null
   echo "run $run took $((SECONDS - start)) s"
   python3 -c "

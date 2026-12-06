@@ -18,9 +18,8 @@ class SoftwareTests(unittest.TestCase):
             'version = 4\n[[package]]\nname = "doublets"\nversion = "0.5.0"\n'
         )
         (self.root / "csharp/SQLiteVSDoublets").mkdir(parents=True)
-        (self.root / "csharp/SQLiteVSDoublets/SQLiteVSDoublets.csproj").write_text(
-            '<Project><ItemGroup><PackageReference Version="0.18.1" '
-            'Include="Platform.Data.Doublets" /></ItemGroup></Project>'
+        (self.root / "csharp/SQLiteVSDoublets/packages.lock.json").write_text(
+            json.dumps({"dependencies": {"net11.0": {"Platform.Data.Doublets": {"resolved": "0.18.1"}}}})
         )
 
     def test_reads_resolved_rust_and_csharp_library_versions(self):

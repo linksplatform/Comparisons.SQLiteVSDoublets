@@ -1,0 +1,21 @@
+{
+  "name": "sqlite-vs-doublets-ci",
+  "private": true,
+  "engines": {
+    "node": ">=26.14.0",
+    "npm": ">=12.2.3"
+  },
+  "devDependencies": {
+    "markdownlint-cli": "0.50.1",
+    "secretlint": "14.1.0"
+  },
+  "packageManager": "npm@12.2.3",
+  "overrides": {
+    "markdownlint": {
+      "re2js": "2.10.0"
+    },
+    "micromark-extension-math": {
+      "katex": "0.19.1"
+    }
+  }
+}

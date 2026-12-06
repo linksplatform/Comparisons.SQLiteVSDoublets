@@ -10,7 +10,7 @@ permissions:
 jobs:
   auto-merge:
     if: github.event.pull_request.user.login == 'dependabot[bot]'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
       contents: write
@@ -20,7 +20,7 @@ jobs:
       cancel-in-progress: false
     steps:
       # Action updates can use v1/v2 titles which the old parser rejected.
-      - uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3
+      - uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
         id: metadata
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -29,6 +29,29 @@ jobs:
           steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
           steps.metadata.outputs.update-type == 'version-update:semver-minor'
         env:
-          GH_TOKEN: ${{ secrets.DEPENDABOT_AUTO_MERGE_TOKEN || github.token }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           PR_URL: ${{ github.event.pull_request.html_url }}
-        run: gh pr merge --auto --squash "$PR_URL"
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+        run: |
+          allow_auto_merge=$(
+            gh api graphql -F query=@- -f owner="${GH_REPO%%/*}" -f name="${GH_REPO#*/}" \
+              --jq .data.repository.autoMergeAllowed <<'GRAPHQL'
+          query($owner: String!, $name: String!) {
+            repository(owner: $owner, name: $name) { autoMergeAllowed }
+          }
+          GRAPHQL
+          )
+          if [[ "$allow_auto_merge" != true ]]; then
+            echo "::error::Enable Allow auto-merge in the repository's General settings to queue Dependabot updates."
+            exit 1
+          fi
+          ruleset_checks=$(gh api "repos/$GH_REPO/rules/branches/$BASE_REF" \
+            --jq '[.[] | select(.type == "required_status_checks") | .parameters.required_status_checks[]] | length')
+          classic_checks=$(gh api "repos/$GH_REPO/branches/$BASE_REF" \
+            --jq '[.protection.required_status_checks | (.contexts[]?, .checks[]?.context)] | length')
+          if (( ruleset_checks + classic_checks == 0 )); then
+            echo "::error::Configure required status checks on the target branch before enabling Dependabot auto-merge."
+            exit 1
+          fi
+          gh pr merge --auto --squash "$PR_URL"

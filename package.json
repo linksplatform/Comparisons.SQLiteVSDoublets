@@ -11,6 +11,9 @@
   },
   "packageManager": "npm@12.2.3",
   "overrides": {
+    "markdownlint": {
+      "re2js": "2.10.0"
+    },
     "micromark-extension-math": {
       "katex": "0.19.1"
     }

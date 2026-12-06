@@ -46,7 +46,7 @@ Language workflows also verify formatting in every Rust and C# experiment;
 the Python formatting commands cover all experiment scripts.
 
 The dependency workflow audits Python, every committed Rust lockfile (including
-experiments), and direct and transitive NuGet packages weekly and on relevant
+experiments), all NuGet packages, and the Node.js tools weekly and on relevant
 changes. Run `pip-audit -r scripts/requirements.txt -r scripts/requirements-ci.txt`,
 `cargo audit --file <Cargo.lock> --deny warnings`,
 `python scripts/audit_dotnet.py`, and `npm audit --package-lock-only` locally

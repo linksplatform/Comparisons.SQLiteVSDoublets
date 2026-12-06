@@ -6,9 +6,9 @@ on:
     - cron: '17 4 * * 1'
   push:
     branches: [main]
-    paths: ['**/Cargo.toml', '**/Cargo.lock', '**/*.csproj', 'global.json', 'Directory.Build.props', 'Directory.Packages.props', '**/packages*.lock.json', '.python-version', 'rust-toolchain.toml', 'scripts/requirements*.txt', 'scripts/audit_dotnet.py', '.github/workflows/dependencies.yml', '.github/actions/**', 'scripts/check_pipeline_status.py', 'scripts/ci_process.py', 'scripts/workflow_yaml.py']
+    paths: ['**/Cargo.toml', '**/Cargo.lock', '**/*.csproj', 'global.json', 'Directory.Build.props', 'Directory.Packages.props', '**/packages*.lock.json', '.python-version', '.node-version', 'package.json', 'package-lock.json', 'rust-toolchain.toml', 'scripts/requirements*.txt', 'scripts/audit_dotnet.py', '.github/workflows/dependencies.yml', '.github/actions/**', 'scripts/check_pipeline_status.py', 'scripts/ci_process.py', 'scripts/workflow_yaml.py']
   pull_request:
-    paths: ['**/Cargo.toml', '**/Cargo.lock', '**/*.csproj', 'global.json', 'Directory.Build.props', 'Directory.Packages.props', '**/packages*.lock.json', '.python-version', 'rust-toolchain.toml', 'scripts/requirements*.txt', 'scripts/audit_dotnet.py', '.github/workflows/dependencies.yml', '.github/actions/**', 'scripts/check_pipeline_status.py', 'scripts/ci_process.py', 'scripts/workflow_yaml.py']
+    paths: ['**/Cargo.toml', '**/Cargo.lock', '**/*.csproj', 'global.json', 'Directory.Build.props', 'Directory.Packages.props', '**/packages*.lock.json', '.python-version', '.node-version', 'package.json', 'package-lock.json', 'rust-toolchain.toml', 'scripts/requirements*.txt', 'scripts/audit_dotnet.py', '.github/workflows/dependencies.yml', '.github/actions/**', 'scripts/check_pipeline_status.py', 'scripts/ci_process.py', 'scripts/workflow_yaml.py']
 
 permissions:
   contents: read
@@ -49,6 +49,8 @@ jobs:
         with:
           global-json-file: global.json
       - run: python scripts/audit_dotnet.py
+      - uses: ./.github/actions/setup-node-tools # zizmor: ignore[self-repository] actionlint 1.7.12 lacks $/ syntax
+      - run: npm audit --package-lock-only
 
   pipeline-status:
     name: Pipeline Status

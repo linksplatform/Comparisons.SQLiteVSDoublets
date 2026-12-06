@@ -79,8 +79,7 @@ jobs:
       - name: Verify preserved investigation evidence
         run: python experiments/ci/package_evidence.py dev/log/issues/110/pulls/111 --verify
       - uses: ./.github/actions/setup-node-tools # zizmor: ignore[self-repository] actionlint 1.7.12 lacks $/ syntax
-      - run: npm audit --package-lock-only
-      - run: npm exec --offline -- markdownlint README.md README.ru.md CONTRIBUTING.md
+      - run: npm exec --offline -- markdownlint README.md README.ru.md CONTRIBUTING.md experiments/ci/math_lint.md
       - name: Scan maintained source for secrets
         run: git ls-files -z -- ':!dev/log/**' ':!docs/benchmarks/**' ':!*.png' | xargs -0 npm exec --offline -- secretlint
 

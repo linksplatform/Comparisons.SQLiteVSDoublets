@@ -1,4 +1,10 @@
 ---
+engines:
+  tslint:
+    # npm reads strict JSON and regenerates package-lock.json with its own key order.
+    exclude_paths:
+      - 'package.json'
+      - 'package-lock.json'
 # Immutable downloaded logs and template snapshots are evidence, not maintained source.
 exclude_paths:
   - 'dev/log/**'

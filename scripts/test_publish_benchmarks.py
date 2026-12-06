@@ -129,6 +129,13 @@ class PublicationTests(unittest.TestCase):
         count = self.command("--git-dir", str(self.origin), "rev-list", "--count", "main").stdout.strip()
         self.assertEqual(count, "2")
 
+    def test_new_central_package_versions_require_new_measurements(self):
+        (self.other / "Directory.Packages.props").write_text("<Project />\n")
+        self.commit(self.other, "Changed central NuGet versions")
+        self.command("push", "origin", "main", cwd=self.other)
+        with self.assertRaisesRegex(RuntimeError, "Directory.Packages.props"):
+            publish.publish(self.inputs, [1000], self.sha)
+
 
 if __name__ == "__main__":
     unittest.main()

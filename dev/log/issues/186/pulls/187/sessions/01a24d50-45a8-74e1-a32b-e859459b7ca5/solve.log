@@ -1976,3 +1976,263 @@ remote:
 [2026-12-06T22:37:40.737Z] [INFO]    Solve resume mode:   "/home/box/.nvm/versions/node/v26.14.0/bin/node" "/home/box/.bun/install/global/node_modules/@link-assistant/hive-mind/src/solve.mjs" "https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/issues/186" --resume "01a24d50-45a8-74e1-a32b-e859459b7ca5" --tool "codex" --model "gpt-6.2-sol" --working-directory "/tmp/gh-issue-solver-1796593398109"
 [2026-12-06T22:37:40.738Z] [INFO] 
 [2026-12-06T22:37:40.741Z] [INFO] 🔍 Development log finalize: issue #186, PR #187, branch issue-186-7592e5c2f319, session 01a24d50-45a8-74e1-a32b-e859459b7ca5, log slice from byte 0
+[2026-12-06T22:38:03.258Z] [INFO]   🔒 Sanitized 23 secrets:
+[2026-12-06T22:38:03.260Z] [INFO]       • Known tokens: 1
+[2026-12-06T22:38:03.262Z] [INFO]       • Secretlint: 0 detections
+[2026-12-06T22:38:03.264Z] [INFO]       • @link-foundation/sensitive-data-sanitizer: 22 detections
+[2026-12-06T22:38:03.267Z] [INFO]       • Hex tokens: 0
+[2026-12-06T22:38:17.157Z] [INFO]   🔒 Sanitized 22 secrets:
+[2026-12-06T22:38:17.161Z] [INFO]       • Known tokens: 1
+[2026-12-06T22:38:17.163Z] [INFO]       • Secretlint: 0 detections
+[2026-12-06T22:38:17.171Z] [INFO]       • @link-foundation/sensitive-data-sanitizer: 21 detections
+[2026-12-06T22:38:17.174Z] [INFO]       • Hex tokens: 0
+[2026-12-06T22:38:32.048Z] [INFO]   🔒 Sanitized 13 secrets:
+[2026-12-06T22:38:32.050Z] [INFO]       • Known tokens: 1
+[2026-12-06T22:38:32.053Z] [INFO]       • Secretlint: 0 detections
+[2026-12-06T22:38:32.055Z] [INFO]       • @link-foundation/sensitive-data-sanitizer: 12 detections
+[2026-12-06T22:38:32.056Z] [INFO]       • Hex tokens: 0
+[2026-12-06T22:38:46.815Z] [INFO]   🔒 Sanitized 19 secrets:
+[2026-12-06T22:38:46.817Z] [INFO]       • Known tokens: 1
+[2026-12-06T22:38:46.819Z] [INFO]       • Secretlint: 0 detections
+[2026-12-06T22:38:46.821Z] [INFO]       • @link-foundation/sensitive-data-sanitizer: 18 detections
+[2026-12-06T22:38:46.822Z] [INFO]       • Hex tokens: 0
+[2026-12-06T22:39:02.304Z] [INFO]   🔒 Sanitized 23 secrets:
+[2026-12-06T22:39:02.306Z] [INFO]       • Known tokens: 1
+[2026-12-06T22:39:02.309Z] [INFO]       • Secretlint: 0 detections
+[2026-12-06T22:39:02.312Z] [INFO]       • @link-foundation/sensitive-data-sanitizer: 22 detections
+[2026-12-06T22:39:02.314Z] [INFO]       • Hex tokens: 0
+[2026-12-06T22:39:08.527Z] [INFO]   🔒 Sanitized 5 secrets:
+[2026-12-06T22:39:08.529Z] [INFO]       • Known tokens: 0
+[2026-12-06T22:39:08.531Z] [INFO]       • Secretlint: 0 detections
+[2026-12-06T22:39:08.532Z] [INFO]       • @link-foundation/sensitive-data-sanitizer: 5 detections
+[2026-12-06T22:39:08.533Z] [INFO]       • Hex tokens: 0
+[2026-12-06T22:39:09.193Z] [INFO] 🧾 Development log artifacts written to dev/log/issues/186/pulls/187/sessions/01a24d50-45a8-74e1-a32b-e859459b7ca5 (log bytes 0-2079803)
+[2026-12-06T22:39:09.196Z] [INFO] 🧾 Development log artifacts written to ./dev/log/issues/186/pulls/187
+[2026-12-06T22:39:44.657Z] [STDOUT] [issue-186-7592e5c2f319 ca3942d] Add development log for issue #186 PR #187
+ 3 files changed, 3654 insertions(+)
+ create mode 100644 dev/log/issues/186/pulls/187/sessions/01a24d50-45a8-74e1-a32b-e859459b7ca5/codex-01a24d50-45a8-74e1-a32b-e859459b7ca5.jsonl
+ create mode 100644 dev/log/issues/186/pulls/187/sessions/01a24d50-45a8-74e1-a32b-e859459b7ca5/metadata.json
+ create mode 100644 dev/log/issues/186/pulls/187/sessions/01a24d50-45a8-74e1-a32b-e859459b7ca5/solve.log
+[2026-12-06T22:39:44.658Z] [INFO] ✅ Development log committed
+[2026-12-06T22:39:47.552Z] [STDOUT] To https://github.com/linksplatform/Comparisons.SQLiteVSDoublets.git
+   492d433..ca3942d  issue-186-7592e5c2f319 -> issue-186-7592e5c2f319
+[2026-12-06T22:39:47.566Z] [INFO] ✅ Development log pushed
+[2026-12-06T22:39:47.570Z] [INFO] 🔍 Checking if AI created any comments during session (--auto-attach-solution-summary)...
+[2026-12-06T22:39:48.045Z] [INFO] 🔎 Checking comments by 'konard' after session start 2026-12-06T21:43:35.941Z (PR #187, issue #186)
+[2026-12-06T22:39:48.443Z] [INFO]    📨 PR conversation comments after session start by 'konard' (excluding tool-generated): 0
+[2026-12-06T22:39:48.859Z] [INFO]    📝 PR review (inline) comments after session start by 'konard': 0
+[2026-12-06T22:39:49.348Z] [INFO]    📝 PR reviews after session start by 'konard': 0
+[2026-12-06T22:39:49.801Z] [INFO]    📨 Issue comments after session start by 'konard' (excluding tool-generated): 0
+[2026-12-06T22:39:49.804Z] [INFO] 📝 No AI comments detected, attaching working session summary...
+[2026-12-06T22:39:52.460Z] [INFO] ✅ Working session summary attached to pr #187 (id=7466331342)
+[2026-12-06T22:39:52.463Z] [INFO] 
+[2026-12-06T22:39:52.463Z] [INFO] 🔍 Searching for created pull requests or comments...
+[2026-12-06T22:39:52.901Z] [INFO] 
+[2026-12-06T22:39:52.901Z] [INFO] 🔍 Checking for pull requests from branch issue-186-7592e5c2f319...
+[2026-12-06T22:39:53.302Z] [INFO]   ✅ Found pull request #187: "Refresh dependencies across all ecosystems and repair CI"
+[2026-12-06T22:39:56.757Z] [INFO]    🔍 PR #187 draft state: isDraft=false, state=OPEN
+[2026-12-06T22:39:56.759Z] [INFO] ✅ PR status: Already in ready for review
+[2026-12-06T22:39:56.763Z] [INFO] 
+[2026-12-06T22:39:56.763Z] [INFO] 📎 Uploading solution draft log to Pull Request...
+[2026-12-06T22:39:56.766Z] [STDOUT] [HIVE-MIND SOLVE] {"phase":"uploading-log","since":"2026-12-06T22:39:56.765Z","at":"2026-12-06T22:39:56.765Z"}
+[2026-12-06T22:39:56.768Z] [STDERR] [use-m] use('fs') joined an in-flight load (alias fs-v-latest)
+[2026-12-06T22:39:56.797Z] [INFO] 📈 Resource usage (log upload start, 2MB log):
+[2026-12-06T22:39:56.797Z] [INFO]    CPU load: 4.43 3.98 4.17 (6 CPUs)
+[2026-12-06T22:39:56.797Z] [INFO]    Memory: 6.1 GB available / 11.7 GB total (5.6 GB used)
+[2026-12-06T22:39:56.797Z] [INFO]    Process RSS: 287 MB, V8 heap: 68 MB used of 1.6 GB limit (4.3%)
+[2026-12-06T22:39:56.797Z] [INFO]    Disk (/): 94.8 GB available / 192.7 GB total (50.8% used)
+[2026-12-06T22:39:56.797Z] [INFO]    Container memory (cgroup v2): 455 MB used of 2.9 GB limit, peak 2.9 GB; processes killed by the OOM killer so far: 0
+[2026-12-06T22:39:56.797Z] [INFO] 📈 [RESOURCES] phase=log_upload_start ts=2026-12-06T22%3A39%3A56.791Z load1=4.43 load5=3.98 load15=4.17 cpuCount=6 memTotalBytes=12541476864 memAvailableBytes=6510501888 memUsedBytes=6030974976 processRssBytes=301027328 processHeapUsedBytes=71106080 processHeapTotalBytes=76546048 processExternalBytes=13831734 processHeapLimitBytes=1668546560 processHeapUsedPercent=4.2615580352759235 diskPath=%2F diskTotalBytes=206900281344 diskAvailableBytes=101781942272 diskUsedBytes=105101561856 diskUsedPercent=50.79817251734631 mem=6.1%20GB%20available%20%2F%2011.7%20GB%20total heap=68%20MB%20used%20of%201.6%20GB%20limit%20(4.3%25) disk=94.8%20GB%20available%20%2F%20192.7%20GB%20total cgroupVersion=2 cgroupMemLimitBytes=3135369216 cgroupMemCurrentBytes=477581312 cgroupMemPeakBytes=3135381504 cgroupOomEvents=0 cgroupOomKills=0
+[2026-12-06T22:39:56.800Z] [INFO]   🤖 Using result JSON modelUsage (1 models): gpt-6.2-sol
+[2026-12-06T22:39:56.801Z] [STDERR] [use-m] use('https') loading (alias https-v-latest)
+[2026-12-06T22:39:56.803Z] [STDERR] [use-m] use('https') loaded in 2ms
+[2026-12-06T22:39:57.129Z] [INFO]   🤖 Model info fetched for comment
+[2026-12-06T22:39:57.131Z] [INFO]   ⏭️  Log is 2MB — skipping inline comment construction, the log goes straight to gh-upload-log
+[2026-12-06T22:39:57.132Z] [INFO]   📁 Log file too large for inline comment (2MB), using gh-upload-log
+[2026-12-06T22:39:57.133Z] [INFO]   📎 Uploading log using gh-upload-log...
+[2026-12-06T22:39:57.602Z] [INFO]   🔍 Repository visibility: public, log upload will be public
+[2026-12-06T22:40:05.448Z] [INFO]   🧼 Streamed sanitize: 2087017 bytes in 2 block(s)
+[2026-12-06T22:40:05.451Z] [INFO]   📤 Running: gh-upload-log /tmp/hive-mind-log-upload-Nnz9x3/sanitized.log --public --description "Solution draft log for https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/pull/187" --verbose
+[2026-12-06T22:40:05.453Z] [STDERR] [use-m] use('child_process') loading (alias child_process-v-latest)
+[2026-12-06T22:40:05.454Z] [STDERR] [use-m] use('child_process') loaded in 1ms
+[2026-12-06T22:40:18.034Z] [INFO]   🔍 Fetching gist metadata for raw URL resolution (gistId=4cb6e38f9ac27c7915d42e8c86d3f95e)
+[2026-12-06T22:40:18.638Z] [INFO]   📥 Gist metadata fetch completed (code=0)
+[2026-12-06T22:40:18.650Z] [INFO]   🧩 Gist metadata resolved owner=konard, commitSha=7fc2d4e1a500c9db10d420646b1378002c9645c9, fileName=tmp-hive-mind-log-upload-Nnz9x3-sanitized.log.txt
+[2026-12-06T22:40:18.656Z] [INFO]   ✅ Upload successful: https://gist.github.com/konard/4cb6e38f9ac27c7915d42e8c86d3f95e
+[2026-12-06T22:40:18.657Z] [INFO]   📊 Type: gist, Chunks: 1
+[2026-12-06T22:40:18.660Z] [INFO]   🔗 Raw URL: https://gist.githubusercontent.com/konard/4cb6e38f9ac27c7915d42e8c86d3f95e/raw/7fc2d4e1a500c9db10d420646b1378002c9645c9/tmp-hive-mind-log-upload-Nnz9x3-sanitized.log.txt
+[2026-12-06T22:40:18.716Z] [STDERR] [use-m] use('fs') joined an in-flight load (alias fs-v-latest)
+[2026-12-06T22:40:19.672Z] [INFO]   ✅ Solution draft log uploaded to Pull Request as public Gist (comment id=7466337841)
+[2026-12-06T22:40:19.674Z] [INFO]   🔗 Log URL: https://gist.githubusercontent.com/konard/4cb6e38f9ac27c7915d42e8c86d3f95e/raw/7fc2d4e1a500c9db10d420646b1378002c9645c9/tmp-hive-mind-log-upload-Nnz9x3-sanitized.log.txt
+[2026-12-06T22:40:19.675Z] [INFO]   📊 Log size: 2036KB
+[2026-12-06T22:40:19.680Z] [INFO] 📈 Resource usage (log upload end):
+[2026-12-06T22:40:19.680Z] [INFO]    CPU load: 3.95 3.90 4.14 (6 CPUs)
+[2026-12-06T22:40:19.680Z] [INFO]    Memory: 5.8 GB available / 11.7 GB total (5.9 GB used)
+[2026-12-06T22:40:19.680Z] [INFO]    Process RSS: 236 MB, V8 heap: 81 MB used of 1.6 GB limit (5.1%)
+[2026-12-06T22:40:19.680Z] [INFO]    Disk (/): 94.8 GB available / 192.7 GB total (50.8% used)
+[2026-12-06T22:40:19.680Z] [INFO]    Container memory (cgroup v2): 423 MB used of 2.9 GB limit, peak 2.9 GB; processes killed by the OOM killer so far: 0
+[2026-12-06T22:40:19.680Z] [INFO] 📈 [RESOURCES] phase=log_upload_end ts=2026-12-06T22%3A40%3A19.676Z load1=3.95 load5=3.9 load15=4.14 cpuCount=6 memTotalBytes=12541476864 memAvailableBytes=6231859200 memUsedBytes=6309617664 processRssBytes=247877632 processHeapUsedBytes=85083056 processHeapTotalBytes=88264704 processExternalBytes=5905224 processHeapLimitBytes=1668546560 processHeapUsedPercent=5.099231752933523 diskPath=%2F diskTotalBytes=206900281344 diskAvailableBytes=101771976704 diskUsedBytes=105111527424 diskUsedPercent=50.80298912171981 mem=5.8%20GB%20available%20%2F%2011.7%20GB%20total heap=81%20MB%20used%20of%201.6%20GB%20limit%20(5.1%25) disk=94.8%20GB%20available%20%2F%20192.7%20GB%20total cgroupVersion=2 cgroupMemLimitBytes=3135369216 cgroupMemCurrentBytes=443846656 cgroupMemPeakBytes=3135381504 cgroupOomEvents=0 cgroupOomKills=0
+[2026-12-06T22:40:19.695Z] [INFO] 
+[2026-12-06T22:40:19.695Z] [INFO] 🎉 SUCCESS: A solution draft has been prepared as a pull request
+[2026-12-06T22:40:19.697Z] [INFO] 📍 URL: https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/pull/187
+[2026-12-06T22:40:19.701Z] [INFO] 📎 Solution draft log has been attached to the Pull Request
+[2026-12-06T22:40:19.705Z] [INFO] 
+[2026-12-06T22:40:19.705Z] [INFO] ✨ Please review the pull request for the proposed solution draft.
+[2026-12-06T22:40:19.708Z] [INFO] 
+[2026-12-06T22:40:19.708Z] [INFO] 🔄 Auto-merge mode enabled - will merge the pull request once CI passes and it is mergeable
+[2026-12-06T22:40:19.719Z] [INFO]    Completion restarts skipped: the requirements report is experimental and off by default (--requirements-report enables it)
+[2026-12-06T22:40:19.721Z] [INFO] 
+[2026-12-06T22:40:19.724Z] [INFO] 🔍 Auto-restart debug:
+[2026-12-06T22:40:19.727Z] [INFO]    argv.watch (user flag): false
+[2026-12-06T22:40:19.728Z] [INFO]    shouldRestart (auto-detected): false
+[2026-12-06T22:40:19.730Z] [INFO]    temporaryWatch (will be enabled): false
+[2026-12-06T22:40:19.732Z] [INFO]    prNumber: 187
+[2026-12-06T22:40:19.734Z] [INFO]    prBranch: null
+[2026-12-06T22:40:19.742Z] [INFO]    branchName: issue-186-7592e5c2f319
+[2026-12-06T22:40:19.746Z] [INFO]    isContinueMode: false
+[2026-12-06T22:40:19.748Z] [INFO] 
+[2026-12-06T22:40:19.750Z] [INFO] 📊 startWatchMode called with:
+[2026-12-06T22:40:19.752Z] [INFO]    argv.watch: false
+[2026-12-06T22:40:19.753Z] [INFO]    params.prNumber: 187
+[2026-12-06T22:40:19.756Z] [INFO]    Watch mode not enabled - exiting startWatchMode
+[2026-12-06T22:40:19.782Z] [STDOUT] Initial commit with task details
+
+Adding .gitkeep for PR creation (default mode).
+This file will be removed when the task is complete.
+
+Issue: https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/issues/186
+
+[2026-12-06T22:40:19.786Z] [INFO] 🔄 Cleanup:                  Reverting .gitkeep commit
+[2026-12-06T22:40:19.790Z] [INFO]    Using saved commit hash: df26f3b...
+[2026-12-06T22:40:20.260Z] [STDOUT] From https://github.com/linksplatform/Comparisons.SQLiteVSDoublets
+ * branch            issue-186-7592e5c2f319 -> FETCH_HEAD
+[2026-12-06T22:40:20.277Z] [STDOUT] Already up to date.
+[2026-12-06T22:40:20.281Z] [INFO]    Synced local branch before cleanup
+[2026-12-06T22:40:20.302Z] [INFO]    Checking if .gitkeep was modified since initial commit...
+[2026-12-06T22:40:20.327Z] [INFO]    No modifications detected, using standard git revert...
+[2026-12-06T22:40:20.355Z] [STDOUT] [issue-186-7592e5c2f319 9284453] Revert "Initial commit with task details"
+ Date: Sun Dec 6 22:40:20 2026 +0000
+ 1 file changed, 1 deletion(-)
+ delete mode 100644 .gitkeep
+[2026-12-06T22:40:20.357Z] [INFO] 📦 Committed:                .gitkeep revert
+[2026-12-06T22:40:21.661Z] [STDOUT] To https://github.com/linksplatform/Comparisons.SQLiteVSDoublets.git
+[2026-12-06T22:40:21.662Z] [STDOUT]    ca3942d..9284453  issue-186-7592e5c2f319 -> issue-186-7592e5c2f319
+[2026-12-06T22:40:21.677Z] [INFO] 📤 Pushed:                   .gitkeep revert to GitHub
+[2026-12-06T22:40:22.100Z] [INFO]    🔍 PR #187 draft state: isDraft=false, state=OPEN
+[2026-12-06T22:40:22.102Z] [INFO]   ✅ PR status:              Already in ready for review
+[2026-12-06T22:40:22.588Z] [VERBOSE] [VERBOSE] /merge: Merge permissions for linksplatform/Comparisons.SQLiteVSDoublets: push=true, admin=true, maintain=true
+[2026-12-06T22:40:22.590Z] [VERBOSE] [VERBOSE] /merge: Can merge: true
+[2026-12-06T22:40:22.597Z] [INFO] 
+[2026-12-06T22:40:22.599Z] [INFO] 🔄 AUTO-RESTART-UNTIL-MERGEABLE MODE ACTIVE 
+[2026-12-06T22:40:22.601Z] [INFO]    Monitoring PR:          #187
+[2026-12-06T22:40:22.603Z] [INFO]    Mode:                   Auto-merge (will merge when ready)
+[2026-12-06T22:40:22.607Z] [INFO]    Checking interval:      120 seconds (minimum: 120s)
+[2026-12-06T22:40:22.609Z] [INFO]    Initial cooldown:       120 seconds
+[2026-12-06T22:40:22.612Z] [INFO]    Max restart iterations: 5
+[2026-12-06T22:40:22.614Z] [INFO]    Max limit resumes:      5
+[2026-12-06T22:40:22.614Z] [INFO]    Watch timeout:          24 hour(s)
+[2026-12-06T22:40:22.615Z] [INFO]    Wait for all repo actions: No (PR-scoped CI only)
+[2026-12-06T22:40:22.617Z] [INFO]    Stop conditions:        PR merged, PR closed, or becomes mergeable
+[2026-12-06T22:40:22.618Z] [INFO]    Restart triggers:       New comments and reviews, unresolved review threads, review bot findings, issue title/description edits, CI failures, merge conflicts
+[2026-12-06T22:40:22.626Z] [INFO]    Review bots:            chatgpt-codex-connector[bot], coderabbitai[bot], copilot-pull-request-reviewer[bot], gemini-code-assist[bot], sourcery-ai[bot], qodo-merge-pro[bot], cursor[bot], greptile-apps[bot] (wait up to 15 minute(s) for their review of the head commit)
+[2026-12-06T22:40:22.628Z] [INFO] 
+[2026-12-06T22:40:22.629Z] [INFO] Press Ctrl+C to stop watching manually
+[2026-12-06T22:40:22.632Z] [INFO] 
+[2026-12-06T22:40:22.635Z] [INFO] ⏳ Initial cooldown:         Waiting 120s before first check...
+[2026-12-06T22:40:22.639Z] [STDOUT] [HIVE-MIND SOLVE] {"phase":"watch","check":0,"blocker":"checking","blockerLabel":"the next GitHub check","detail":null,"since":"2026-12-06T22:40:22.591Z","deadline":"2026-12-07T22:40:22.591Z","at":"2026-12-06T22:40:22.637Z"}
+[2026-12-06T22:42:22.645Z] [INFO] ✅ Cooldown complete:        Starting monitoring loop
+[2026-12-06T22:42:22.646Z] [INFO] 
+[2026-12-06T22:42:22.648Z] [STDOUT] [HIVE-MIND SOLVE] {"phase":"watch","check":1,"blocker":"checking","blockerLabel":"the next GitHub check","detail":null,"since":"2026-12-06T22:40:22.591Z","deadline":"2026-12-07T22:40:22.591Z","at":"2026-12-06T22:42:22.648Z"}
+[2026-12-06T22:42:24.870Z] [INFO] 🔍 Check #1:                 2026-12-06T22:42:22.648Z
+[2026-12-06T22:42:26.436Z] [VERBOSE] [VERBOSE] /merge: PR #187 detailed CI status: pending
+[2026-12-06T22:42:26.450Z] [VERBOSE] [VERBOSE] /merge:   Total: 22, Passed: 14, Failed: 0, Cancelled: 0, Stale: 0, Pending: 8, Queued: 0
+[2026-12-06T22:42:26.452Z] [INFO] [VERBOSE] /merge: 8 check-run(s) still running/queued on PR #187 HEAD https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/pull/187/commits/9284453e0651e3f937d504b220d20d97051369ec:
+[2026-12-06T22:42:26.452Z] [VERBOSE] [2026-12-06T22:42:26.452Z] [VERBOSE] /merge: 8 check-run(s) still running/queued on PR #187 HEAD https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/pull/187/commits/9284453e0651e3f937d504b220d20d97051369ec:
+[2026-12-06T22:42:26.454Z] [INFO] [VERBOSE] /merge:   - csharp objects 32 bit 1000: in_progress (currently executing) — https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518466/job/146278269446
+[2026-12-06T22:42:26.455Z] [VERBOSE] [2026-12-06T22:42:26.455Z] [VERBOSE] /merge:   - csharp objects 32 bit 1000: in_progress (currently executing) — https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518466/job/146278269446
+[2026-12-06T22:42:26.456Z] [INFO] [VERBOSE] /merge:   - rust links 64 bit 1000: in_progress (currently executing) — https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518466/job/146278269382
+[2026-12-06T22:42:26.456Z] [VERBOSE] [2026-12-06T22:42:26.456Z] [VERBOSE] /merge:   - rust links 64 bit 1000: in_progress (currently executing) — https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518466/job/146278269382
+[2026-12-06T22:42:26.458Z] [INFO] [VERBOSE] /merge:   - rust links 32 bit 1000: in_progress (currently executing) — https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518466/job/146278269362
+[2026-12-06T22:42:26.459Z] [VERBOSE] [2026-12-06T22:42:26.459Z] [VERBOSE] /merge:   - rust links 32 bit 1000: in_progress (currently executing) — https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518466/job/146278269362
+[2026-12-06T22:42:26.460Z] [INFO] [VERBOSE] /merge:   - rust objects 32 bit 1000: in_progress (currently executing) — https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518466/job/146278269360
+[2026-12-06T22:42:26.461Z] [VERBOSE] [2026-12-06T22:42:26.461Z] [VERBOSE] /merge:   - rust objects 32 bit 1000: in_progress (currently executing) — https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518466/job/146278269360
+[2026-12-06T22:42:26.463Z] [INFO] [VERBOSE] /merge:   - csharp objects 64 bit 1000: in_progress (currently executing) — https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518466/job/146278269341
+[2026-12-06T22:42:26.463Z] [VERBOSE] [2026-12-06T22:42:26.463Z] [VERBOSE] /merge:   - csharp objects 64 bit 1000: in_progress (currently executing) — https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518466/job/146278269341
+[2026-12-06T22:42:26.464Z] [INFO] [VERBOSE] /merge:   - rust objects 64 bit 1000: in_progress (currently executing) — https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518466/job/146278269313
+[2026-12-06T22:42:26.464Z] [VERBOSE] [2026-12-06T22:42:26.464Z] [VERBOSE] /merge:   - rust objects 64 bit 1000: in_progress (currently executing) — https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518466/job/146278269313
+[2026-12-06T22:42:26.465Z] [INFO] [VERBOSE] /merge:   - Test (windows-2025): in_progress (currently executing) — https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518617/job/146278147596
+[2026-12-06T22:42:26.466Z] [VERBOSE] [2026-12-06T22:42:26.466Z] [VERBOSE] /merge:   - Test (windows-2025): in_progress (currently executing) — https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518617/job/146278147596
+[2026-12-06T22:42:26.467Z] [INFO] [VERBOSE] /merge:   - Test (windows-2025): in_progress (currently executing) — https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518545/job/146278145044
+[2026-12-06T22:42:26.467Z] [VERBOSE] [2026-12-06T22:42:26.467Z] [VERBOSE] /merge:   - Test (windows-2025): in_progress (currently executing) — https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518545/job/146278145044
+[2026-12-06T22:42:26.980Z] [VERBOSE] [VERBOSE] /merge: PR #187 mergeable: true, state: UNSTABLE, isDraft: false
+[2026-12-06T22:42:26.981Z] [STDOUT] [HIVE-MIND SOLVE] {"phase":"watch","check":1,"blocker":"ci_pending","blockerLabel":"CI","detail":"CI/CD checks are still running or queued","since":"2026-12-06T22:40:22.591Z","deadline":"2026-12-07T22:40:22.591Z","at":"2026-12-06T22:42:26.981Z"}
+[2026-12-06T22:42:32.781Z] [INFO]   ⏳ Waiting for CI:         CI/CD checks are still running or queued
+[2026-12-06T22:42:32.787Z] [INFO]                            csharp objects 32 bit 1000 [in_progress] — https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518466/job/146278269446
+[2026-12-06T22:42:32.792Z] [INFO]                            rust links 64 bit 1000 [in_progress] — https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518466/job/146278269382
+[2026-12-06T22:42:32.795Z] [INFO]                            rust links 32 bit 1000 [in_progress] — https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518466/job/146278269362
+[2026-12-06T22:42:32.796Z] [INFO]                            rust objects 32 bit 1000 [in_progress] — https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518466/job/146278269360
+[2026-12-06T22:42:32.797Z] [INFO]                            csharp objects 64 bit 1000 [in_progress] — https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518466/job/146278269341
+[2026-12-06T22:42:32.799Z] [INFO]                            rust objects 64 bit 1000 [in_progress] — https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518466/job/146278269313
+[2026-12-06T22:42:32.800Z] [INFO]                            Test (windows-2025) [in_progress] — https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518617/job/146278147596
+[2026-12-06T22:42:32.802Z] [INFO]                            Test (windows-2025) [in_progress] — https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518545/job/146278145044
+[2026-12-06T22:42:32.807Z] [INFO]   ⏱️ Next check in:          120 seconds...
+[2026-12-06T22:42:32.810Z] [INFO] 
+[2026-12-06T22:44:32.886Z] [STDOUT] [HIVE-MIND SOLVE] {"phase":"watch","check":2,"blocker":"checking","blockerLabel":"the next GitHub check","detail":null,"since":"2026-12-06T22:40:22.591Z","deadline":"2026-12-07T22:40:22.591Z","at":"2026-12-06T22:44:32.882Z"}
+[2026-12-06T22:44:35.251Z] [INFO] 🔍 Check #2:                 2026-12-06T22:44:32.882Z
+[2026-12-06T22:44:37.168Z] [VERBOSE] [VERBOSE] /merge: PR #187 detailed CI status: success
+[2026-12-06T22:44:37.187Z] [VERBOSE] [VERBOSE] /merge:   Total: 28, Passed: 28, Failed: 0, Cancelled: 0, Stale: 0, Pending: 0, Queued: 0
+[2026-12-06T22:44:37.757Z] [VERBOSE] [VERBOSE] /merge: Found 6 workflow run(s) for https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/commit/9284453e0651e3f937d504b220d20d97051369ec
+[2026-12-06T22:44:37.759Z] [VERBOSE] [VERBOSE] /merge:   - CI quality [completed/success]: https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518436
+[2026-12-06T22:44:37.762Z] [VERBOSE] [VERBOSE] /merge:   - Dependency audit [completed/success]: https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518483
+[2026-12-06T22:44:37.764Z] [VERBOSE] [VERBOSE] /merge:   - C# [completed/success]: https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518545
+[2026-12-06T22:44:37.766Z] [VERBOSE] [VERBOSE] /merge:   - Rust [completed/success]: https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518617
+[2026-12-06T22:44:37.766Z] [VERBOSE] [VERBOSE] /merge:   - Benchmarks [completed/success]: https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518466
+[2026-12-06T22:44:37.767Z] [VERBOSE] [VERBOSE] /merge:   - auto-merge [completed/startup_failure, event=pull_request_target]: https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711516194
+[2026-12-06T22:44:38.337Z] [VERBOSE] [VERBOSE] /merge: PR #187 mergeable: true, state: CLEAN, isDraft: false
+[2026-12-06T22:44:38.339Z] [STDOUT] [HIVE-MIND SOLVE] {"phase":"watch","check":2,"blocker":"none","blockerLabel":"nothing (no merge blockers)","detail":null,"since":"2026-12-06T22:40:22.591Z","deadline":"2026-12-07T22:40:22.591Z","at":"2026-12-06T22:44:38.338Z"}
+[2026-12-06T22:44:44.158Z] [INFO]   🔍 Multi-mechanism CI consensus check: Waiting 10s then verifying...
+[2026-12-06T22:44:55.574Z] [VERBOSE] [VERBOSE] /merge: PR #187 detailed CI status: success
+[2026-12-06T22:44:55.597Z] [VERBOSE] [VERBOSE] /merge:   Total: 28, Passed: 28, Failed: 0, Cancelled: 0, Stale: 0, Pending: 0, Queued: 0
+[2026-12-06T22:44:56.156Z] [VERBOSE] [VERBOSE] /merge: Found 6 workflow run(s) for https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/commit/9284453e0651e3f937d504b220d20d97051369ec
+[2026-12-06T22:44:56.160Z] [VERBOSE] [VERBOSE] /merge:   - CI quality [completed/success]: https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518436
+[2026-12-06T22:44:56.161Z] [VERBOSE] [VERBOSE] /merge:   - Dependency audit [completed/success]: https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518483
+[2026-12-06T22:44:56.162Z] [VERBOSE] [VERBOSE] /merge:   - C# [completed/success]: https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518545
+[2026-12-06T22:44:56.164Z] [VERBOSE] [VERBOSE] /merge:   - Rust [completed/success]: https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518617
+[2026-12-06T22:44:56.165Z] [VERBOSE] [VERBOSE] /merge:   - Benchmarks [completed/success]: https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711518466
+[2026-12-06T22:44:56.167Z] [VERBOSE] [VERBOSE] /merge:   - auto-merge [completed/startup_failure, event=pull_request_target]: https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711516194
+[2026-12-06T22:44:56.170Z] [VERBOSE] [VERBOSE] consensus: CheckRuns=true(success), WorkflowRuns=true(6), AllCommits=skip, RepoActions=skip → AGREE
+[2026-12-06T22:44:56.171Z] [INFO]   ✅ All CI mechanisms agree: CheckRuns=success, WorkflowRuns=complete(6), RepoActions=skipped
+[2026-12-06T22:44:56.176Z] [INFO] ✅ PR IS MERGEABLE!          
+[2026-12-06T22:44:57.174Z] [INFO] 🔗 Ensuring PR #187 links issue #186 before merging...
+[2026-12-06T22:45:01.161Z] [INFO] Issue links verified for 1 issue(s) on PR #187
+[2026-12-06T22:45:01.190Z] [INFO] Requirements report check skipped: it is experimental and off by default (--requirements-report or HIVE_MIND_REQUIREMENTS_REPORT=true enables it)
+[2026-12-06T22:45:01.207Z] [INFO] 🔀 Auto-merging PR...        
+[2026-12-06T22:45:04.004Z] [STDOUT] Issue links verified for 1 issue(s) on PR #187
+[2026-12-06T22:45:04.007Z] [STDOUT] Requirements report check skipped: it is experimental and off by default (--requirements-report or HIVE_MIND_REQUIREMENTS_REPORT=true enables it)
+[2026-12-06T22:45:09.135Z] [STDOUT] 🔒 Closed by GitHub: linksplatform/comparisons.sqlitevsdoublets#186
+[2026-12-06T22:45:09.137Z] [VERBOSE] [VERBOSE] /merge: Successfully merged PR #187
+[2026-12-06T22:45:09.143Z] [INFO] 🎉 PR MERGED SUCCESSFULLY!   
+[2026-12-06T22:45:09.147Z] [INFO]    Pull request:           #187 has been auto-merged
+[2026-12-06T22:45:09.149Z] [INFO]    Linked issues:          🔒 Closed by GitHub: linksplatform/comparisons.sqlitevsdoublets#186
+[2026-12-06T22:45:10.283Z] [STDOUT] [HIVE-MIND SOLVE] {"phase":"finished","decision":"success","reason":"auto-merged","check":2,"since":"2026-12-06T22:40:22.591Z","at":"2026-12-06T22:45:10.281Z"}
+[2026-12-06T22:45:10.288Z] [INFO] 
+[2026-12-06T22:45:10.288Z] [INFO] 📁 Keeping directory (auto-cleanup is off by default for public repositories): /tmp/gh-issue-solver-1796593398109
+[2026-12-06T22:45:10.714Z] [INFO] 🧹 Pruned 2 build cache directories (17M) from the kept workspace: /tmp/gh-issue-solver-1796593398109/.ruff_cache, /tmp/gh-issue-solver-1796593398109/.mypy_cache
+[2026-12-06T22:45:10.726Z] [INFO] 
+[2026-12-06T22:45:10.726Z] [INFO] 📁 Complete log file: /home/box/solve-2026-12-06T21-43-03-333Z.log
+[2026-12-06T22:45:10.728Z] [INFO] 
+[2026-12-06T22:45:10.728Z] [INFO] 🔍 Active Node.js handles at exit (2 handles, 1 requests):
+[2026-12-06T22:45:10.730Z] [INFO]    Handle: Socket (fd=2)
+[2026-12-06T22:45:10.732Z] [INFO]    Handle: Socket (fd=1)
+[2026-12-06T22:45:10.735Z] [INFO]    Request: FSReqPromise
+[2026-12-06T22:45:10.742Z] [INFO] 📈 Resource usage (solve exit 0):
+[2026-12-06T22:45:10.742Z] [INFO]    CPU load: 3.76 3.80 4.00 (6 CPUs)
+[2026-12-06T22:45:10.742Z] [INFO]    Memory: 5.6 GB available / 11.7 GB total (6.1 GB used)
+[2026-12-06T22:45:10.742Z] [INFO]    Process RSS: 235 MB, V8 heap: 79 MB used of 1.6 GB limit (5.0%)
+[2026-12-06T22:45:10.742Z] [INFO]    Disk (/): 92.5 GB available / 192.7 GB total (52.0% used)
+[2026-12-06T22:45:10.742Z] [INFO]    Container memory (cgroup v2): 402 MB used of 2.9 GB limit, peak 2.9 GB; processes killed by the OOM killer so far: 0
+[2026-12-06T22:45:10.742Z] [INFO] 📈 [RESOURCES] phase=solve_exit ts=2026-12-06T22%3A45%3A10.737Z load1=3.76 load5=3.8 load15=4 cpuCount=6 memTotalBytes=12541476864 memAvailableBytes=5990543360 memUsedBytes=6550933504 processRssBytes=246079488 processHeapUsedBytes=83320792 processHeapTotalBytes=86667264 processExternalBytes=6047764 processHeapLimitBytes=1668546560 processHeapUsedPercent=4.993615041824185 diskPath=%2F diskTotalBytes=206900281344 diskAvailableBytes=99318509568 diskUsedBytes=107564994560 diskUsedPercent=51.98881019458766 mem=5.6%20GB%20available%20%2F%2011.7%20GB%20total heap=79%20MB%20used%20of%201.6%20GB%20limit%20(5.0%25) disk=92.5%20GB%20available%20%2F%20192.7%20GB%20total cgroupVersion=2 cgroupMemLimitBytes=3135369216 cgroupMemCurrentBytes=421285888 cgroupMemPeakBytes=3135381504 cgroupOomEvents=0 cgroupOomKills=0
+[2026-12-06T22:45:10.748Z] [INFO] 
+[2026-12-06T22:45:10.749Z] [INFO] ✅ Process completed
+[2026-12-06T22:45:10.751Z] [INFO] 📁 Full log file: /home/box/solve-2026-12-06T21-43-03-333Z.log
+[2026-12-06T22:45:10.753Z] [INFO] 🔍 Development log finalize: issue #186, PR #187, branch issue-186-7592e5c2f319, session 01a24d50-45a8-74e1-a32b-e859459b7ca5, log slice from byte 0

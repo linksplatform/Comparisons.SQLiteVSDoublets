@@ -16,7 +16,7 @@ class DependabotAutoMergeTests(unittest.TestCase):
         stub = """
 gh() {
     case "$1 $2" in
-        'api repos/example/repository') echo "$AUTO_MERGE_ENABLED" ;;
+        'api graphql') echo "$AUTO_MERGE_ENABLED" ;;
         'api repos/example/repository/rules/branches/main') echo "$RULESET_CHECKS" ;;
         'api repos/example/repository/branches/main') echo "$CLASSIC_CHECKS" ;;
         'pr merge') printf '%s\\n' "$*" ;;

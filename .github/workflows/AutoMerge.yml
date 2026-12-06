@@ -34,7 +34,14 @@ jobs:
           PR_URL: ${{ github.event.pull_request.html_url }}
           BASE_REF: ${{ github.event.pull_request.base.ref }}
         run: |
-          allow_auto_merge=$(gh api "repos/$GH_REPO" --jq .allow_auto_merge)
+          allow_auto_merge=$(
+            gh api graphql -F query=@- -f owner="${GH_REPO%%/*}" -f name="${GH_REPO#*/}" \
+              --jq .data.repository.autoMergeAllowed <<'GRAPHQL'
+          query($owner: String!, $name: String!) {
+            repository(owner: $owner, name: $name) { autoMergeAllowed }
+          }
+          GRAPHQL
+          )
           if [[ "$allow_auto_merge" != true ]]; then
             echo "::error::Enable Allow auto-merge in the repository's General settings to queue Dependabot updates."
             exit 1
@@ -42,7 +49,7 @@ jobs:
           ruleset_checks=$(gh api "repos/$GH_REPO/rules/branches/$BASE_REF" \
             --jq '[.[] | select(.type == "required_status_checks") | .parameters.required_status_checks[]] | length')
           classic_checks=$(gh api "repos/$GH_REPO/branches/$BASE_REF" \
-            --jq '.protection.required_status_checks.contexts // [] | length')
+            --jq '[.protection.required_status_checks | (.contexts[]?, .checks[]?.context)] | length')
           if (( ruleset_checks + classic_checks == 0 )); then
             echo "::error::Configure required status checks on the target branch before enabling Dependabot auto-merge."
             exit 1

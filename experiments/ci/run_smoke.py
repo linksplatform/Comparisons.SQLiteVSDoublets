@@ -20,9 +20,10 @@ DEFAULT_OUTPUT = ROOT / "dev/log/issues/110/pulls/111/validation/smoke-results"
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    args = parser.parse_args()
     if not os.environ.get("POSTGRESQL_CONNECTION_STRING"):
         parser.error("set POSTGRESQL_CONNECTION_STRING to run the C# object benchmarks")
-    output_dir = parser.parse_args().output.resolve()
+    output_dir = args.output.resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
     rust_target = Path(os.environ.get("CARGO_TARGET_DIR", ROOT / "rust/target")).resolve()
     revision = subprocess.run(  # nosec B603 # resolved Git executable and fixed read-only arguments.

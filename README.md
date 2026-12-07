@@ -183,42 +183,42 @@ Notes:
 
 ##### 100,000 links
 
-_10 repetitions after a warm-up, median time per operation. SQLite 3.54.1; doublets 0.21.0; rustc 1.100.1 (20ddd0171 2026-11-25). Ubuntu 24.04.5 LTS, Intel(R) Xeon(R) 6975P-C, 4 cores, 15 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47699341341) on 2026-12-06._
+_10 repetitions after a warm-up, median time per operation. SQLite 3.54.1; doublets 0.21.0; rustc 1.100.1 (20ddd0171 2026-11-25). Ubuntu 26.04.1 LTS, AMD EPYC 7763 64-Core Processor, 4 cores, 16 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711986012) on 2026-12-06._
 
 | Storage | Create | Read all | Read by id | Search (from, to) | Read by from | Read by to | Update | Delete | File size |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| SQLite Memory | 1.09 µs | 80.4 ns | 379 ns | 438 ns | 466 ns | 463 ns | 2.37 µs | 1.63 µs | — |
-| SQLite File | 1.28 µs | 83.3 ns | 376 ns | 446 ns | 469 ns | 471 ns | 5.78 µs | 3.06 µs | 4.4 MiB |
-| Doublets United Volatile | 396 ns (2.76× faster) | 1.91 ns (42× faster) | 6.73 ns (56.3× faster) | 184 ns (2.37× faster) | 209 ns (2.22× faster) | 220 ns (2.1× faster) | 1.11 µs (2.13× faster) | 419 ns (3.89× faster) | — |
-| Doublets United NonVolatile | 389 ns (3.28× faster) | 2.15 ns (38.8× faster) | 5.68 ns (66.1× faster) | 183 ns (2.43× faster) | 209 ns (2.24× faster) | 214 ns (2.2× faster) | 1.05 µs (5.48× faster) | 383 ns (8× faster) | 32.0 MiB |
-| Doublets Split Volatile | 59.6 ns (18.3× faster) | 2.87 ns (28× faster) | 6.46 ns (58.7× faster) | 54.6 ns (8.01× faster) | 34.2 ns (13.6× faster) | 32.5 ns (14.3× faster) | 155 ns (15.3× faster) | 577 ns (2.82× faster) | — |
-| Doublets Split NonVolatile | 60.5 ns (21.1× faster) | 3.01 ns (27.7× faster) | 6.74 ns (55.8× faster) | 55.5 ns (8.03× faster) | 34.9 ns (13.5× faster) | 33.9 ns (13.9× faster) | 153 ns (37.7× faster) | 572 ns (5.35× faster) | 40.0 MiB |
+| SQLite Memory | 1.56 µs | 119 ns | 533 ns | 636 ns | 694 ns | 684 ns | 2.86 µs | 1.88 µs | — |
+| SQLite File | 1.92 µs | 123 ns | 537 ns | 645 ns | 692 ns | 688 ns | 10.1 µs | 5.05 µs | 4.4 MiB |
+| Doublets United Volatile | 790 ns (1.97× faster) | 1.78 ns (67× faster) | 4.5 ns (118× faster) | 193 ns (3.3× faster) | 248 ns (2.8× faster) | 266 ns (2.57× faster) | 2.02 µs (1.42× faster) | 927 ns (2.02× faster) | — |
+| Doublets United NonVolatile | 759 ns (2.53× faster) | 1.77 ns (69.4× faster) | 4.32 ns (124× faster) | 184 ns (3.5× faster) | 236 ns (2.94× faster) | 246 ns (2.8× faster) | 1.92 µs (5.27× faster) | 871 ns (5.8× faster) | 32.0 MiB |
+| Doublets Split Volatile | 119 ns (13.1× faster) | 3.46 ns (34.5× faster) | 4.47 ns (119× faster) | 55.3 ns (11.5× faster) | 28.1 ns (24.7× faster) | 28.9 ns (23.6× faster) | 236 ns (12.1× faster) | 1.07 µs (1.76× faster) | — |
+| Doublets Split NonVolatile | 110 ns (17.5× faster) | 3.74 ns (32.9× faster) | 3.89 ns (138× faster) | 53.3 ns (12.1× faster) | 27.3 ns (25.3× faster) | 28.3 ns (24.3× faster) | 233 ns (43.3× faster) | 1.05 µs (4.82× faster) | 40.0 MiB |
 
 ##### 1,000,000 links
 
-_3 repetitions after a warm-up, median time per operation. SQLite 3.54.1; doublets 0.21.0; rustc 1.100.1 (20ddd0171 2026-11-25). Ubuntu 24.04.5 LTS, Intel(R) Xeon(R) 6975P-C, 4 cores, 15 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47699341341) on 2026-12-06._
+_3 repetitions after a warm-up, median time per operation. SQLite 3.54.1; doublets 0.21.0; rustc 1.100.1 (20ddd0171 2026-11-25). Ubuntu 26.04.1 LTS, AMD EPYC 7763 64-Core Processor, 4 cores, 16 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711986012) on 2026-12-06._
 
 | Storage | Create | Read all | Read by id | Search (from, to) | Read by from | Read by to | Update | Delete | File size |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| SQLite Memory | 1.6 µs | 76.6 ns | 666 ns | 703 ns | 709 ns | 705 ns | 3.86 µs | 2.56 µs | — |
-| SQLite File | 3.23 µs | 79.8 ns | 1.09 µs | 1.08 µs | 1.11 µs | 1.12 µs | 8.76 µs | 5.87 µs | 48.2 MiB |
-| Doublets United Volatile | 935 ns (1.71× faster) | 2.6 ns (29.5× faster) | 10.6 ns (63× faster) | 536 ns (1.31× faster) | 713 ns (≈ same) | 661 ns (≈ same) | 2.7 µs (1.43× faster) | 974 ns (2.63× faster) | — |
-| Doublets United NonVolatile | 893 ns (3.62× faster) | 2.56 ns (31.2× faster) | 9.16 ns (119× faster) | 488 ns (2.2× faster) | 608 ns (1.83× faster) | 610 ns (1.83× faster) | 2.51 µs (3.48× faster) | 910 ns (6.45× faster) | 32.0 MiB |
-| Doublets Split Volatile | 112 ns (14.3× faster) | 3.73 ns (20.5× faster) | 11.9 ns (55.8× faster) | 86.9 ns (8.09× faster) | 56.6 ns (12.5× faster) | 54.6 ns (12.9× faster) | 241 ns (16× faster) | 1.27 µs (2.02× faster) | — |
-| Doublets Split NonVolatile | 105 ns (30.6× faster) | 3.05 ns (26.2× faster) | 9.5 ns (115× faster) | 86.4 ns (12.5× faster) | 50.4 ns (22.1× faster) | 51.6 ns (21.7× faster) | 219 ns (40× faster) | 1.2 µs (4.87× faster) | 40.0 MiB |
+| SQLite Memory | 2.15 µs | 116 ns | 741 ns | 829 ns | 875 ns | 905 ns | 5.55 µs | 3.63 µs | — |
+| SQLite File | 5.55 µs | 119 ns | 1.78 µs | 1.78 µs | 1.83 µs | 1.82 µs | 18.1 µs | 10.2 µs | 48.2 MiB |
+| Doublets United Volatile | 1.71 µs (1.26× faster) | 2.11 ns (54.7× faster) | 21.5 ns (34.5× faster) | 519 ns (1.6× faster) | 724 ns (1.21× faster) | 743 ns (1.22× faster) | 4.88 µs (1.14× faster) | 1.99 µs (1.83× faster) | — |
+| Doublets United NonVolatile | 1.41 µs (3.93× faster) | 2.17 ns (54.9× faster) | 22.1 ns (80.4× faster) | 463 ns (3.84× faster) | 661 ns (2.76× faster) | 626 ns (2.91× faster) | 5.1 µs (3.55× faster) | 1.95 µs (5.22× faster) | 32.0 MiB |
+| Doublets Split Volatile | 226 ns (9.52× faster) | 3.72 ns (31.1× faster) | 24.1 ns (30.8× faster) | 156 ns (5.32× faster) | 106 ns (8.26× faster) | 112 ns (8.05× faster) | 608 ns (9.12× faster) | 2.34 µs (1.55× faster) | — |
+| Doublets Split NonVolatile | 192 ns (29× faster) | 4.01 ns (29.7× faster) | 24 ns (74.1× faster) | 153 ns (11.6× faster) | 96.9 ns (18.9× faster) | 96.6 ns (18.9× faster) | 549 ns (33× faster) | 2.04 µs (4.98× faster) | 40.0 MiB |
 
 ##### 10,000,000 links
 
-_1 repetition after a warm-up, median time per operation. SQLite 3.54.1; doublets 0.21.0; rustc 1.100.1 (20ddd0171 2026-11-25). Ubuntu 24.04.5 LTS, Intel(R) Xeon(R) 6975P-C, 4 cores, 15 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47699341341) on 2026-12-06._
+_1 repetition after a warm-up, median time per operation. SQLite 3.54.1; doublets 0.21.0; rustc 1.100.1 (20ddd0171 2026-11-25). Ubuntu 26.04.1 LTS, AMD EPYC 9V74 80-Core Processor, 4 cores, 16 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711986012) on 2026-12-06._
 
 | Storage | Create | Read all | Read by id | Search (from, to) | Read by from | Read by to | Update | Delete | File size |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| SQLite Memory | 3.2 µs | 74.8 ns | 1.43 µs | 1.29 µs | 1.34 µs | 1.13 µs | 8.8 µs | 6.62 µs | — |
-| SQLite File | 5.3 µs | 78.9 ns | 1.5 µs | 1.64 µs | 1.56 µs | 1.61 µs | 14.3 µs | 8.58 µs | 501.0 MiB |
-| Doublets United Volatile | 2.93 µs (1.09× faster) | 3.03 ns (24.7× faster) | 33.6 ns (42.6× faster) | 1.7 µs (1.32× slower) | 1.93 µs (1.43× slower) | 2.1 µs (1.85× slower) | 8.33 µs (1.06× faster) | 3.07 µs (2.15× faster) | — |
-| Doublets United NonVolatile | 2.88 µs (1.84× faster) | 3.11 ns (25.4× faster) | 30 ns (49.8× faster) | 1.69 µs (≈ same) | 1.92 µs (1.23× slower) | 1.96 µs (1.21× slower) | 8.46 µs (1.69× faster) | 3.2 µs (2.68× faster) | 320.0 MiB |
-| Doublets Split Volatile | 332 ns (9.62× faster) | 4.46 ns (16.8× faster) | 30.7 ns (46.6× faster) | 262 ns (4.92× faster) | 154 ns (8.72× faster) | 157 ns (7.2× faster) | 621 ns (14.2× faster) | 3.32 µs (1.99× faster) | — |
-| Doublets Split NonVolatile | 401 ns (13.2× faster) | 4.42 ns (17.9× faster) | 30.7 ns (48.7× faster) | 260 ns (6.31× faster) | 154 ns (10.2× faster) | 154 ns (10.5× faster) | 601 ns (23.7× faster) | 3.92 µs (2.19× faster) | 400.0 MiB |
+| SQLite Memory | 3.3 µs | 94.5 ns | 1.5 µs | 1.55 µs | 1.51 µs | 1.52 µs | 9.85 µs | 6.62 µs | — |
+| SQLite File | 8.82 µs | 97.1 ns | 2.04 µs | 2.36 µs | 2.24 µs | 2.24 µs | 23.4 µs | 14.2 µs | 501.0 MiB |
+| Doublets United Volatile | 3.84 µs (1.16× slower) | 1.48 ns (63.7× faster) | 32.5 ns (46.1× faster) | 1.51 µs (≈ same) | 1.83 µs (1.21× slower) | 1.74 µs (1.15× slower) | 10.9 µs (1.11× slower) | 5.19 µs (1.28× faster) | — |
+| Doublets United NonVolatile | 3.81 µs (2.32× faster) | 1.47 ns (65.9× faster) | 31 ns (66× faster) | 1.3 µs (1.82× faster) | 1.63 µs (1.37× faster) | 1.67 µs (1.34× faster) | 10.2 µs (2.3× faster) | 4.7 µs (3.03× faster) | 320.0 MiB |
+| Doublets Split Volatile | 423 ns (7.8× faster) | 2.8 ns (33.8× faster) | 28.7 ns (52.2× faster) | 235 ns (6.59× faster) | 167 ns (9.09× faster) | 168 ns (9.04× faster) | 901 ns (10.9× faster) | 4.22 µs (1.57× faster) | — |
+| Doublets Split NonVolatile | 503 ns (17.5× faster) | 2.78 ns (34.9× faster) | 28.6 ns (71.5× faster) | 232 ns (10.1× faster) | 168 ns (13.3× faster) | 173 ns (12.9× faster) | 890 ns (26.3× faster) | 4.85 µs (2.93× faster) | 400.0 MiB |
 
 ![Rust doublets vs SQLite, 32 bit, links, linear scale](docs/benchmarks/links-rust-32-linear.png)
 
@@ -228,42 +228,42 @@ _1 repetition after a warm-up, median time per operation. SQLite 3.54.1; doublet
 
 ##### 100,000 links
 
-_10 repetitions after a warm-up, median time per operation. SQLite 3.54.1; doublets 0.21.0; rustc 1.100.1 (20ddd0171 2026-11-25). Ubuntu 24.04.5 LTS, AMD EPYC 7763 64-Core Processor, 4 cores, 16 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47699341341) on 2026-12-06._
+_10 repetitions after a warm-up, median time per operation. SQLite 3.54.1; doublets 0.21.0; rustc 1.100.1 (20ddd0171 2026-11-25). Ubuntu 26.04.1 LTS, AMD EPYC 7763 64-Core Processor, 4 cores, 16 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711986012) on 2026-12-06._
 
 | Storage | Create | Read all | Read by id | Search (from, to) | Read by from | Read by to | Update | Delete | File size |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| SQLite Memory | 1.55 µs | 120 ns | 542 ns | 664 ns | 662 ns | 662 ns | 2.84 µs | 1.85 µs | — |
-| SQLite File | 1.89 µs | 124 ns | 546 ns | 671 ns | 666 ns | 671 ns | 9.85 µs | 4.88 µs | 4.4 MiB |
-| Doublets United Volatile | 497 ns (3.11× faster) | 2.48 ns (48.3× faster) | 3.77 ns (144× faster) | 222 ns (2.99× faster) | 333 ns (1.99× faster) | 330 ns (2.01× faster) | 1.36 µs (2.08× faster) | 500 ns (3.7× faster) | — |
-| Doublets United NonVolatile | 460 ns (4.11× faster) | 2.33 ns (53.2× faster) | 3.71 ns (147× faster) | 197 ns (3.41× faster) | 259 ns (2.57× faster) | 267 ns (2.51× faster) | 1.2 µs (8.24× faster) | 454 ns (10.8× faster) | 64.0 MiB |
-| Doublets Split Volatile | 96.5 ns (16× faster) | 4 ns (30× faster) | 8.13 ns (66.7× faster) | 55.2 ns (12× faster) | 28.6 ns (23.2× faster) | 30.2 ns (21.9× faster) | 168 ns (16.9× faster) | 697 ns (2.65× faster) | — |
-| Doublets Split NonVolatile | 82.8 ns (22.9× faster) | 3.88 ns (31.9× faster) | 6.22 ns (87.8× faster) | 52.9 ns (12.7× faster) | 28.3 ns (23.6× faster) | 29.8 ns (22.5× faster) | 166 ns (59.4× faster) | 668 ns (7.31× faster) | 80.0 MiB |
+| SQLite Memory | 1.57 µs | 117 ns | 539 ns | 635 ns | 710 ns | 691 ns | 2.87 µs | 1.9 µs | — |
+| SQLite File | 1.9 µs | 121 ns | 543 ns | 650 ns | 708 ns | 697 ns | 10.1 µs | 5 µs | 4.4 MiB |
+| Doublets United Volatile | 853 ns (1.84× faster) | 2.61 ns (44.9× faster) | 3.63 ns (148× faster) | 206 ns (3.09× faster) | 281 ns (2.53× faster) | 284 ns (2.44× faster) | 2.14 µs (1.34× faster) | 977 ns (1.95× faster) | — |
+| Doublets United NonVolatile | 801 ns (2.37× faster) | 2.45 ns (49.2× faster) | 3.51 ns (154× faster) | 194 ns (3.35× faster) | 250 ns (2.83× faster) | 257 ns (2.71× faster) | 2.03 µs (4.95× faster) | 912 ns (5.48× faster) | 64.0 MiB |
+| Doublets Split Volatile | 142 ns (11.1× faster) | 4.22 ns (27.7× faster) | 8.67 ns (62.2× faster) | 55.7 ns (11.4× faster) | 28.7 ns (24.8× faster) | 29.9 ns (23.1× faster) | 258 ns (11.1× faster) | 1.13 µs (1.67× faster) | — |
+| Doublets Split NonVolatile | 142 ns (13.4× faster) | 4.19 ns (28.8× faster) | 8.09 ns (67.1× faster) | 53.4 ns (12.2× faster) | 27.5 ns (25.8× faster) | 28.9 ns (24.1× faster) | 251 ns (40× faster) | 1.08 µs (4.64× faster) | 80.0 MiB |
 
 ##### 1,000,000 links
 
-_3 repetitions after a warm-up, median time per operation. SQLite 3.54.1; doublets 0.21.0; rustc 1.100.1 (20ddd0171 2026-11-25). Ubuntu 24.04.5 LTS, Intel(R) Xeon(R) 6975P-C, 4 cores, 15 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47699341341) on 2026-12-06._
+_3 repetitions after a warm-up, median time per operation. SQLite 3.54.1; doublets 0.21.0; rustc 1.100.1 (20ddd0171 2026-11-25). Ubuntu 26.04.1 LTS, AMD EPYC 7763 64-Core Processor, 4 cores, 16 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711986012) on 2026-12-06._
 
 | Storage | Create | Read all | Read by id | Search (from, to) | Read by from | Read by to | Update | Delete | File size |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| SQLite Memory | 1.62 µs | 77.6 ns | 667 ns | 707 ns | 715 ns | 718 ns | 4.21 µs | 2.8 µs | — |
-| SQLite File | 3.29 µs | 81.4 ns | 1.08 µs | 1.09 µs | 1.14 µs | 1.13 µs | 9.5 µs | 6.2 µs | 48.2 MiB |
-| Doublets United Volatile | 1.28 µs (1.26× faster) | 3.82 ns (20.3× faster) | 20.8 ns (32× faster) | 781 ns (1.1× slower) | 1.07 µs (1.5× slower) | 1.15 µs (1.61× slower) | 4.06 µs (≈ same) | 1.34 µs (2.08× faster) | — |
-| Doublets United NonVolatile | 1.21 µs (2.72× faster) | 3.7 ns (22× faster) | 21.5 ns (50.3× faster) | 769 ns (1.42× faster) | 1.03 µs (1.11× faster) | 1.03 µs (1.1× faster) | 3.61 µs (2.63× faster) | 1.2 µs (5.18× faster) | 64.0 MiB |
-| Doublets Split Volatile | 168 ns (9.6× faster) | 4.89 ns (15.9× faster) | 26.3 ns (25.4× faster) | 141 ns (5.02× faster) | 124 ns (5.79× faster) | 130 ns (5.5× faster) | 453 ns (9.3× faster) | 1.87 µs (1.5× faster) | — |
-| Doublets Split NonVolatile | 173 ns (19.1× faster) | 4.94 ns (16.5× faster) | 27.1 ns (39.9× faster) | 148 ns (7.37× faster) | 120 ns (9.53× faster) | 124 ns (9.09× faster) | 445 ns (21.4× faster) | 1.83 µs (3.39× faster) | 80.0 MiB |
+| SQLite Memory | 2.06 µs | 115 ns | 704 ns | 856 ns | 872 ns | 863 ns | 5.16 µs | 3.55 µs | — |
+| SQLite File | 5.6 µs | 118 ns | 1.77 µs | 1.75 µs | 1.79 µs | 1.79 µs | 18.2 µs | 10.2 µs | 48.2 MiB |
+| Doublets United Volatile | 2.12 µs (≈ same) | 3.43 ns (33.4× faster) | 23.3 ns (30.3× faster) | 762 ns (1.12× faster) | 1.02 µs (1.17× slower) | 1.03 µs (1.19× slower) | 7.01 µs (1.36× slower) | 3 µs (1.18× faster) | — |
+| Doublets United NonVolatile | 1.74 µs (3.22× faster) | 3.65 ns (32.3× faster) | 23.3 ns (75.8× faster) | 645 ns (2.71× faster) | 907 ns (1.98× faster) | 968 ns (1.85× faster) | 5.95 µs (3.05× faster) | 2.6 µs (3.91× faster) | 64.0 MiB |
+| Doublets Split Volatile | 267 ns (7.71× faster) | 4.93 ns (23.3× faster) | 30.3 ns (23.2× faster) | 177 ns (4.83× faster) | 139 ns (6.27× faster) | 151 ns (5.7× faster) | 757 ns (6.82× faster) | 2.78 µs (1.28× faster) | — |
+| Doublets Split NonVolatile | 249 ns (22.5× faster) | 4.89 ns (24.1× faster) | 29.9 ns (59.1× faster) | 172 ns (10.2× faster) | 137 ns (13.1× faster) | 138 ns (13× faster) | 708 ns (25.6× faster) | 2.53 µs (4.01× faster) | 80.0 MiB |
 
 ##### 10,000,000 links
 
-_1 repetition after a warm-up, median time per operation. SQLite 3.54.1; doublets 0.21.0; rustc 1.100.1 (20ddd0171 2026-11-25). Ubuntu 24.04.5 LTS, Intel(R) Xeon(R) 6975P-C, 4 cores, 15 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47699341341) on 2026-12-06._
+_1 repetition after a warm-up, median time per operation. SQLite 3.54.1; doublets 0.21.0; rustc 1.100.1 (20ddd0171 2026-11-25). Ubuntu 26.04.1 LTS, INTEL(R) XEON(R) PLATINUM 8573C, 4 cores, 16 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711986012) on 2026-12-06._
 
 | Storage | Create | Read all | Read by id | Search (from, to) | Read by from | Read by to | Update | Delete | File size |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| SQLite Memory | 3.13 µs | 76.7 ns | 1.57 µs | 1.53 µs | 1.54 µs | 1.49 µs | 9.41 µs | 6.52 µs | — |
-| SQLite File | 5.52 µs | 79.7 ns | 1.52 µs | 1.67 µs | 1.64 µs | 1.61 µs | 14.9 µs | 8.75 µs | 501.0 MiB |
-| Doublets United Volatile | 3.06 µs (≈ same) | 3.89 ns (19.7× faster) | 26.6 ns (59.1× faster) | 1.69 µs (1.1× slower) | 2.09 µs (1.35× slower) | 2.39 µs (1.6× slower) | 9.14 µs (≈ same) | 3.74 µs (1.74× faster) | — |
-| Doublets United NonVolatile | 3.61 µs (1.53× faster) | 4.43 ns (18× faster) | 31 ns (49× faster) | 1.84 µs (1.1× slower) | 2.22 µs (1.36× slower) | 2.23 µs (1.39× slower) | 10.4 µs (1.43× faster) | 3.97 µs (2.2× faster) | 640.0 MiB |
-| Doublets Split Volatile | 356 ns (8.78× faster) | 5.04 ns (15.2× faster) | 33.8 ns (46.6× faster) | 234 ns (6.54× faster) | 152 ns (10.1× faster) | 160 ns (9.31× faster) | 668 ns (14.1× faster) | 4.01 µs (1.63× faster) | — |
-| Doublets Split NonVolatile | 536 ns (10.3× faster) | 5.04 ns (15.8× faster) | 34.9 ns (43.6× faster) | 237 ns (7.05× faster) | 152 ns (10.8× faster) | 151 ns (10.6× faster) | 650 ns (22.9× faster) | 4.31 µs (2.03× faster) | 800.0 MiB |
+| SQLite Memory | 3.86 µs | 99.9 ns | 1.67 µs | 1.76 µs | 1.78 µs | 1.8 µs | 10.6 µs | 7.02 µs | — |
+| SQLite File | 7.25 µs | 104 ns | 1.82 µs | 2.06 µs | 2.02 µs | 1.99 µs | 18.4 µs | 11.2 µs | 501.0 MiB |
+| Doublets United Volatile | 4.32 µs (1.12× slower) | 7.02 ns (14.2× faster) | 28.2 ns (59.3× faster) | 1.71 µs (≈ same) | 1.93 µs (1.08× slower) | 2.33 µs (1.3× slower) | 12.1 µs (1.14× slower) | 5.62 µs (1.25× faster) | — |
+| Doublets United NonVolatile | 4.52 µs (1.6× faster) | 6.94 ns (15× faster) | 24.7 ns (73.9× faster) | 1.67 µs (1.24× faster) | 1.9 µs (1.06× faster) | 1.93 µs (≈ same) | 12.9 µs (1.42× faster) | 6.23 µs (1.8× faster) | 640.0 MiB |
+| Doublets Split Volatile | 468 ns (8.25× faster) | 7.75 ns (12.9× faster) | 33.3 ns (50.3× faster) | 212 ns (8.31× faster) | 141 ns (12.7× faster) | 148 ns (12.1× faster) | 899 ns (11.8× faster) | 5.64 µs (1.24× faster) | — |
+| Doublets Split NonVolatile | 659 ns (11× faster) | 7.61 ns (13.7× faster) | 32.9 ns (55.5× faster) | 209 ns (9.85× faster) | 138 ns (14.7× faster) | 140 ns (14.2× faster) | 857 ns (21.4× faster) | 5.94 µs (1.89× faster) | 800.0 MiB |
 
 ![Rust doublets vs SQLite, 64 bit, links, linear scale](docs/benchmarks/links-rust-64-linear.png)
 
@@ -275,48 +275,48 @@ _1 repetition after a warm-up, median time per operation. SQLite 3.54.1; doublet
 
 ##### 100,000 links
 
-_10 repetitions after a warm-up, median time per operation. SQLite 3.53.4; Platform.Data.Doublets 1.0.0; .NET SDK 11.0.100. Ubuntu 24.04.5 LTS, AMD EPYC 9V74 80-Core Processor, 4 cores, 16 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47699341341) on 2026-12-06._
+_10 repetitions after a warm-up, median time per operation. SQLite 3.54.1; Platform.Data.Doublets 1.0.1; .NET SDK 11.0.100. Ubuntu 26.04.1 LTS, INTEL(R) XEON(R) PLATINUM 8573C, 4 cores, 16 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711986012) on 2026-12-06._
 
 | Storage | Create | Read all | Read by id | Search (from, to) | Read by from | Read by to | Update | Delete | File size |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| SQLite Memory | 1.92 µs | 319 ns | 999 ns | 1.17 µs | 1.23 µs | 1.23 µs | 3.36 µs | 2.3 µs | — |
-| SQLite File | 2.44 µs | 321 ns | 1.01 µs | 1.18 µs | 1.23 µs | 1.24 µs | 11 µs | 5.74 µs | 4.4 MiB |
-| SystemDataSQLite Memory | 1.97 µs (≈ same) | 251 ns (1.27× faster) | 1.09 µs (1.09× slower) | 1.33 µs (1.13× slower) | 1.36 µs (1.11× slower) | 1.32 µs (1.08× slower) | 3.29 µs (≈ same) | 2.41 µs (≈ same) | — |
-| SystemDataSQLite File | 2.44 µs (≈ same) | 255 ns (1.26× faster) | 1.11 µs (1.1× slower) | 1.34 µs (1.13× slower) | 1.37 µs (1.11× slower) | 1.33 µs (1.08× slower) | 10.8 µs (≈ same) | 5.85 µs (≈ same) | 4.4 MiB |
-| Doublets United Volatile | 813 ns (2.36× faster) | 11.3 ns (28.3× faster) | 55 ns (18.2× faster) | 219 ns (5.36× faster) | 247 ns (4.98× faster) | 319 ns (3.85× faster) | 1.67 µs (2.01× faster) | 853 ns (2.7× faster) | — |
-| Doublets United NonVolatile | 835 ns (2.92× faster) | 11.2 ns (28.7× faster) | 53.3 ns (18.9× faster) | 215 ns (5.51× faster) | 245 ns (5.04× faster) | 316 ns (3.91× faster) | 1.65 µs (6.64× faster) | 834 ns (6.89× faster) | 32.0 MiB |
-| Doublets Split Volatile | 180 ns (10.6× faster) | 9.51 ns (33.5× faster) | 71.1 ns (14× faster) | 92.9 ns (12.6× faster) | 78.6 ns (15.7× faster) | 77.9 ns (15.8× faster) | 185 ns (18.1× faster) | 224 ns (10.3× faster) | — |
-| Doublets Split NonVolatile | 184 ns (13.2× faster) | 9.41 ns (34.1× faster) | 67.7 ns (14.9× faster) | 89 ns (13.3× faster) | 75.6 ns (16.3× faster) | 76.4 ns (16.2× faster) | 180 ns (60.8× faster) | 214 ns (26.8× faster) | 40.0 MiB |
+| SQLite Memory | 2.4 µs | 474 ns | 1.22 µs | 1.46 µs | 1.53 µs | 1.53 µs | 4.09 µs | 2.82 µs | — |
+| SQLite File | 2.75 µs | 476 ns | 1.22 µs | 1.46 µs | 1.53 µs | 1.54 µs | 9.17 µs | 5.11 µs | 4.4 MiB |
+| SystemDataSQLite Memory | 2.27 µs (1.06× faster) | 287 ns (1.65× faster) | 1.16 µs (≈ same) | 1.62 µs (1.11× slower) | 1.4 µs (1.09× faster) | 1.61 µs (1.05× slower) | 3.91 µs (≈ same) | 2.8 µs (≈ same) | — |
+| SystemDataSQLite File | 2.61 µs (1.05× faster) | 288 ns (1.65× faster) | 1.16 µs (≈ same) | 1.61 µs (1.1× slower) | 1.42 µs (1.07× faster) | 1.61 µs (≈ same) | 9.01 µs (≈ same) | 5.12 µs (≈ same) | 4.4 MiB |
+| Doublets United Volatile | 1.04 µs (2.31× faster) | 12.3 ns (38.6× faster) | 80.3 ns (15.1× faster) | 297 ns (4.9× faster) | 344 ns (4.46× faster) | 413 ns (3.69× faster) | 2.19 µs (1.87× faster) | 1.14 µs (2.47× faster) | — |
+| Doublets United NonVolatile | 1.07 µs (2.58× faster) | 12.5 ns (38.2× faster) | 77.8 ns (15.6× faster) | 294 ns (4.98× faster) | 335 ns (4.56× faster) | 401 ns (3.84× faster) | 2.16 µs (4.24× faster) | 1.09 µs (4.68× faster) | 32.0 MiB |
+| Doublets Split Volatile | 255 ns (9.43× faster) | 12.1 ns (39.2× faster) | 103 ns (11.8× faster) | 128 ns (11.4× faster) | 134 ns (11.5× faster) | 133 ns (11.4× faster) | 241 ns (17× faster) | 321 ns (8.79× faster) | — |
+| Doublets Split NonVolatile | 266 ns (10.3× faster) | 11.9 ns (39.9× faster) | 102 ns (11.9× faster) | 127 ns (11.6× faster) | 134 ns (11.4× faster) | 133 ns (11.5× faster) | 240 ns (38.2× faster) | 305 ns (16.8× faster) | 40.0 MiB |
 
 ##### 1,000,000 links
 
-_3 repetitions after a warm-up, median time per operation. SQLite 3.53.4; Platform.Data.Doublets 1.0.0; .NET SDK 11.0.100. Ubuntu 24.04.5 LTS, INTEL(R) XEON(R) PLATINUM 8573C, 4 cores, 16 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47699341341) on 2026-12-06._
+_3 repetitions after a warm-up, median time per operation. SQLite 3.54.1; Platform.Data.Doublets 1.0.1; .NET SDK 11.0.100. Ubuntu 26.04.1 LTS, AMD EPYC 9V45 96-Core Processor, 4 cores, 16 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711986012) on 2026-12-06._
 
 | Storage | Create | Read all | Read by id | Search (from, to) | Read by from | Read by to | Update | Delete | File size |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| SQLite Memory | 3.05 µs | 475 ns | 1.61 µs | 1.84 µs | 1.88 µs | 1.89 µs | 6.81 µs | 4.82 µs | — |
-| SQLite File | 5.49 µs | 481 ns | 2.27 µs | 2.35 µs | 2.47 µs | 2.49 µs | 14 µs | 9.25 µs | 48.2 MiB |
-| SystemDataSQLite Memory | 3.38 µs (1.11× slower) | 343 ns (1.39× faster) | 1.74 µs (1.08× slower) | 2.12 µs (1.16× slower) | 2.06 µs (1.1× slower) | 2.04 µs (1.08× slower) | 7.16 µs (1.05× slower) | 5 µs (≈ same) | — |
-| SystemDataSQLite File | 5.92 µs (1.08× slower) | 346 ns (1.39× faster) | 2.38 µs (≈ same) | 2.71 µs (1.15× slower) | 2.66 µs (1.07× slower) | 2.64 µs (1.06× slower) | 14.3 µs (≈ same) | 9.36 µs (≈ same) | 48.2 MiB |
-| Doublets United Volatile | 1.88 µs (1.62× faster) | 10.9 ns (43.8× faster) | 139 ns (11.5× faster) | 692 ns (2.65× faster) | 834 ns (2.26× faster) | 953 ns (1.98× faster) | 4.84 µs (1.41× faster) | 2.12 µs (2.27× faster) | — |
-| Doublets United NonVolatile | 1.88 µs (2.91× faster) | 10.9 ns (44.1× faster) | 141 ns (16.1× faster) | 679 ns (3.46× faster) | 778 ns (3.18× faster) | 821 ns (3.03× faster) | 4.4 µs (3.18× faster) | 2.06 µs (4.5× faster) | 32.0 MiB |
-| Doublets Split Volatile | 387 ns (7.86× faster) | 10.7 ns (44.3× faster) | 187 ns (8.59× faster) | 291 ns (6.32× faster) | 262 ns (7.19× faster) | 269 ns (7.03× faster) | 450 ns (15.1× faster) | 470 ns (10.3× faster) | — |
-| Doublets Split NonVolatile | 323 ns (17× faster) | 10.6 ns (45.3× faster) | 169 ns (13.4× faster) | 256 ns (9.2× faster) | 257 ns (9.64× faster) | 251 ns (9.9× faster) | 418 ns (33.5× faster) | 452 ns (20.5× faster) | 40.0 MiB |
+| SQLite Memory | 2 µs | 352 ns | 1.05 µs | 1.26 µs | 1.29 µs | 1.28 µs | 5.83 µs | 4.15 µs | — |
+| SQLite File | 4.72 µs | 299 ns | 1.89 µs | 1.9 µs | 1.95 µs | 1.92 µs | 14.2 µs | 8.28 µs | 48.2 MiB |
+| SystemDataSQLite Memory | 2.03 µs (≈ same) | 179 ns (1.97× faster) | 1.09 µs (≈ same) | 1.3 µs (≈ same) | 1.32 µs (≈ same) | 1.31 µs (≈ same) | 5.77 µs (≈ same) | 4.23 µs (≈ same) | — |
+| SystemDataSQLite File | 4.8 µs (≈ same) | 178 ns (1.68× faster) | 1.94 µs (≈ same) | 1.97 µs (≈ same) | 1.98 µs (≈ same) | 1.98 µs (≈ same) | 14.2 µs (≈ same) | 8.37 µs (≈ same) | 48.2 MiB |
+| Doublets United Volatile | 1.41 µs (1.42× faster) | 6.5 ns (54.1× faster) | 166 ns (6.36× faster) | 456 ns (2.77× faster) | 684 ns (1.89× faster) | 759 ns (1.69× faster) | 3.58 µs (1.63× faster) | 1.54 µs (2.7× faster) | — |
+| Doublets United NonVolatile | 1.16 µs (4.05× faster) | 6.53 ns (45.8× faster) | 148 ns (12.7× faster) | 570 ns (3.34× faster) | 590 ns (3.3× faster) | 572 ns (3.35× faster) | 3.38 µs (4.21× faster) | 1.47 µs (5.64× faster) | 32.0 MiB |
+| Doublets Split Volatile | 278 ns (7.18× faster) | 6.01 ns (58.5× faster) | 205 ns (5.14× faster) | 301 ns (4.18× faster) | 302 ns (4.28× faster) | 286 ns (4.48× faster) | 498 ns (11.7× faster) | 426 ns (9.74× faster) | — |
+| Doublets Split NonVolatile | 323 ns (14.6× faster) | 7.12 ns (42.1× faster) | 189 ns (10× faster) | 292 ns (6.52× faster) | 274 ns (7.1× faster) | 259 ns (7.41× faster) | 462 ns (30.8× faster) | 421 ns (19.7× faster) | 40.0 MiB |
 
 ##### 10,000,000 links
 
-_1 repetition after a warm-up, median time per operation. SQLite 3.53.4; Platform.Data.Doublets 1.0.0; .NET SDK 11.0.100. Ubuntu 24.04.5 LTS, Intel(R) Xeon(R) 6975P-C, 4 cores, 15 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47699341341) on 2026-12-06._
+_1 repetition after a warm-up, median time per operation. SQLite 3.54.1; Platform.Data.Doublets 1.0.1; .NET SDK 11.0.100. Ubuntu 26.04.1 LTS, AMD EPYC 7763 64-Core Processor, 4 cores, 16 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711986012) on 2026-12-06._
 
 | Storage | Create | Read all | Read by id | Search (from, to) | Read by from | Read by to | Update | Delete | File size |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| SQLite Memory | 3.09 µs | 339 ns | 1.54 µs | 1.84 µs | 1.87 µs | 2.14 µs | 11 µs | 7.91 µs | — |
-| SQLite File | 6.52 µs | 348 ns | 2.19 µs | 2.49 µs | 2.48 µs | 2.46 µs | 16.6 µs | 10 µs | 501.0 MiB |
-| SystemDataSQLite Memory | 3.87 µs (1.25× slower) | 222 ns (1.53× faster) | 2.1 µs (1.36× slower) | 2.37 µs (1.28× slower) | 2.35 µs (1.26× slower) | 2.3 µs (1.07× slower) | 10.8 µs (≈ same) | 7.48 µs (1.06× faster) | — |
-| SystemDataSQLite File | 6.38 µs (≈ same) | 226 ns (1.54× faster) | 2.28 µs (≈ same) | 2.66 µs (1.07× slower) | 2.62 µs (1.06× slower) | 2.67 µs (1.09× slower) | 16.8 µs (≈ same) | 10.2 µs (≈ same) | 501.0 MiB |
-| Doublets United Volatile | 4.05 µs (1.31× slower) | 17.2 ns (19.6× faster) | 228 ns (6.77× faster) | 1.83 µs (≈ same) | 2.16 µs (1.15× slower) | 2.14 µs (≈ same) | 10.2 µs (1.08× faster) | 4.65 µs (1.7× faster) | — |
-| Doublets United NonVolatile | 4.21 µs (1.55× faster) | 16.1 ns (21.6× faster) | 236 ns (9.3× faster) | 1.75 µs (1.43× faster) | 2.03 µs (1.22× faster) | 2.01 µs (1.22× faster) | 10.6 µs (1.57× faster) | 5.33 µs (1.88× faster) | 320.0 MiB |
-| Doublets Split Volatile | 507 ns (6.09× faster) | 13.1 ns (25.9× faster) | 242 ns (6.36× faster) | 564 ns (3.27× faster) | 400 ns (4.67× faster) | 368 ns (5.83× faster) | 859 ns (12.9× faster) | 702 ns (11.3× faster) | — |
-| Doublets Split NonVolatile | 760 ns (8.59× faster) | 13.8 ns (25.2× faster) | 241 ns (9.09× faster) | 559 ns (4.46× faster) | 404 ns (6.13× faster) | 373 ns (6.59× faster) | 874 ns (19× faster) | 752 ns (13.3× faster) | 400.0 MiB |
+| SQLite Memory | 4.19 µs | 356 ns | 2.06 µs | 2.27 µs | 2.34 µs | 2.31 µs | 9.58 µs | 6.74 µs | — |
+| SQLite File | 10.5 µs | 355 ns | 3.02 µs | 3.51 µs | 3.43 µs | 3.41 µs | 26.2 µs | 15.7 µs | 501.0 MiB |
+| SystemDataSQLite Memory | 4.36 µs (≈ same) | 302 ns (1.18× faster) | 2.46 µs (1.2× slower) | 2.6 µs (1.14× slower) | 2.63 µs (1.13× slower) | 2.61 µs (1.13× slower) | 9.88 µs (≈ same) | 6.83 µs (≈ same) | — |
+| SystemDataSQLite File | 10.5 µs (≈ same) | 304 ns (1.17× faster) | 3.26 µs (1.08× slower) | 3.74 µs (1.06× slower) | 3.71 µs (1.08× slower) | 3.68 µs (1.08× slower) | 25.9 µs (≈ same) | 15.9 µs (≈ same) | 501.0 MiB |
+| Doublets United Volatile | 3.55 µs (1.18× faster) | 12.3 ns (28.9× faster) | 210 ns (9.81× faster) | 1.45 µs (1.57× faster) | 1.87 µs (1.25× faster) | 1.63 µs (1.42× faster) | 8.59 µs (1.12× faster) | 3.92 µs (1.72× faster) | — |
+| Doublets United NonVolatile | 3.76 µs (2.8× faster) | 13.1 ns (27.2× faster) | 192 ns (15.7× faster) | 1.56 µs (2.26× faster) | 1.85 µs (1.86× faster) | 1.76 µs (1.94× faster) | 9.31 µs (2.82× faster) | 4.31 µs (3.63× faster) | 320.0 MiB |
+| Doublets Split Volatile | 509 ns (8.24× faster) | 11.9 ns (30× faster) | 336 ns (6.13× faster) | 494 ns (4.6× faster) | 352 ns (6.64× faster) | 352 ns (6.56× faster) | 945 ns (10.1× faster) | 769 ns (8.77× faster) | — |
+| Doublets Split NonVolatile | 795 ns (13.2× faster) | 12.1 ns (29.3× faster) | 345 ns (8.74× faster) | 493 ns (7.12× faster) | 350 ns (9.8× faster) | 361 ns (9.46× faster) | 1.02 µs (25.8× faster) | 805 ns (19.4× faster) | 400.0 MiB |
 
 ![C# doublets vs SQLite, 32 bit, links, linear scale](docs/benchmarks/links-csharp-32-linear.png)
 
@@ -326,48 +326,48 @@ _1 repetition after a warm-up, median time per operation. SQLite 3.53.4; Platfor
 
 ##### 100,000 links
 
-_10 repetitions after a warm-up, median time per operation. SQLite 3.53.4; Platform.Data.Doublets 1.0.0; .NET SDK 11.0.100. Ubuntu 24.04.5 LTS, Intel(R) Xeon(R) 6973P-C, 4 cores, 16 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47699341341) on 2026-12-06._
+_10 repetitions after a warm-up, median time per operation. SQLite 3.54.1; Platform.Data.Doublets 1.0.1; .NET SDK 11.0.100. Ubuntu 26.04.1 LTS, AMD EPYC 9V45 96-Core Processor, 4 cores, 16 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711986012) on 2026-12-06._
 
 | Storage | Create | Read all | Read by id | Search (from, to) | Read by from | Read by to | Update | Delete | File size |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| SQLite Memory | 1.81 µs | 354 ns | 974 ns | 1.16 µs | 1.23 µs | 1.21 µs | 3.47 µs | 2.37 µs | — |
-| SQLite File | 2.22 µs | 353 ns | 933 ns | 1.12 µs | 1.2 µs | 1.2 µs | 7.58 µs | 4.23 µs | 4.4 MiB |
-| SystemDataSQLite Memory | 1.73 µs (≈ same) | 230 ns (1.54× faster) | 936 ns (≈ same) | 1.32 µs (1.14× slower) | 1.15 µs (1.07× faster) | 1.31 µs (1.08× slower) | 3.25 µs (1.07× faster) | 2.35 µs (≈ same) | — |
-| SystemDataSQLite File | 2.09 µs (≈ same) | 241 ns (1.47× faster) | 954 ns (≈ same) | 1.31 µs (1.17× slower) | 1.12 µs (1.07× faster) | 1.31 µs (1.09× slower) | 7.42 µs (≈ same) | 4.34 µs (≈ same) | 4.4 MiB |
-| Doublets United Volatile | 1.22 µs (1.48× faster) | 12.5 ns (28.2× faster) | 83.9 ns (11.6× faster) | 318 ns (3.63× faster) | 420 ns (2.92× faster) | 370 ns (3.26× faster) | 2.6 µs (1.34× faster) | 1.26 µs (1.88× faster) | — |
-| Doublets United NonVolatile | 1.23 µs (1.8× faster) | 12.2 ns (28.9× faster) | 82.8 ns (11.3× faster) | 306 ns (3.66× faster) | 409 ns (2.94× faster) | 346 ns (3.48× faster) | 2.53 µs (2.99× faster) | 1.22 µs (3.47× faster) | 64.0 MiB |
-| Doublets Split Volatile | 277 ns (6.51× faster) | 15.9 ns (22.3× faster) | 118 ns (8.23× faster) | 153 ns (7.56× faster) | 168 ns (7.32× faster) | 142 ns (8.51× faster) | 236 ns (14.7× faster) | 326 ns (7.28× faster) | — |
-| Doublets Split NonVolatile | 286 ns (7.77× faster) | 13.8 ns (25.6× faster) | 112 ns (8.32× faster) | 157 ns (7.15× faster) | 173 ns (6.95× faster) | 146 ns (8.22× faster) | 240 ns (31.5× faster) | 295 ns (14.3× faster) | 80.0 MiB |
+| SQLite Memory | 1.53 µs | 304 ns | 820 ns | 987 ns | 1.02 µs | 1.01 µs | 2.6 µs | 1.71 µs | — |
+| SQLite File | 1.84 µs | 311 ns | 827 ns | 1.01 µs | 1.03 µs | 1.06 µs | 8.48 µs | 4.29 µs | 4.4 MiB |
+| SystemDataSQLite Memory | 1.52 µs (≈ same) | 174 ns (1.74× faster) | 847 ns (≈ same) | 1.04 µs (1.05× slower) | 1.05 µs (≈ same) | 1.01 µs (≈ same) | 2.47 µs (1.05× faster) | 1.8 µs (≈ same) | — |
+| SystemDataSQLite File | 1.87 µs (≈ same) | 179 ns (1.73× faster) | 856 ns (≈ same) | 1.01 µs (≈ same) | 1.05 µs (≈ same) | 997 ns (≈ same) | 8.29 µs (≈ same) | 4.42 µs (≈ same) | 4.4 MiB |
+| Doublets United Volatile | 771 ns (1.98× faster) | 6.45 ns (47.1× faster) | 41.1 ns (20× faster) | 190 ns (5.19× faster) | 222 ns (4.58× faster) | 294 ns (3.42× faster) | 1.66 µs (1.56× faster) | 781 ns (2.19× faster) | — |
+| Doublets United NonVolatile | 779 ns (2.36× faster) | 6.09 ns (51× faster) | 39.3 ns (21.1× faster) | 186 ns (5.4× faster) | 215 ns (4.78× faster) | 281 ns (3.76× faster) | 1.61 µs (5.27× faster) | 739 ns (5.8× faster) | 64.0 MiB |
+| Doublets Split Volatile | 149 ns (10.2× faster) | 5.94 ns (51.2× faster) | 55.7 ns (14.7× faster) | 74.4 ns (13.3× faster) | 76.5 ns (13.3× faster) | 72.3 ns (13.9× faster) | 144 ns (18× faster) | 181 ns (9.46× faster) | — |
+| Doublets Split NonVolatile | 158 ns (11.6× faster) | 5.35 ns (58.1× faster) | 51.1 ns (16.2× faster) | 67.3 ns (14.9× faster) | 63.1 ns (16.3× faster) | 63.2 ns (16.7× faster) | 139 ns (61.1× faster) | 160 ns (26.9× faster) | 80.0 MiB |
 
 ##### 1,000,000 links
 
-_3 repetitions after a warm-up, median time per operation. SQLite 3.53.4; Platform.Data.Doublets 1.0.0; .NET SDK 11.0.100. Ubuntu 24.04.5 LTS, AMD EPYC 9V45 96-Core Processor, 4 cores, 16 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47699341341) on 2026-12-06._
+_3 repetitions after a warm-up, median time per operation. SQLite 3.54.1; Platform.Data.Doublets 1.0.1; .NET SDK 11.0.100. Ubuntu 26.04.1 LTS, AMD EPYC 9V45 96-Core Processor, 4 cores, 16 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711986012) on 2026-12-06._
 
 | Storage | Create | Read all | Read by id | Search (from, to) | Read by from | Read by to | Update | Delete | File size |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| SQLite Memory | 2.12 µs | 317 ns | 1.2 µs | 1.23 µs | 1.34 µs | 1.35 µs | 6.02 µs | 4.71 µs | — |
-| SQLite File | 5.03 µs | 319 ns | 2.04 µs | 2.03 µs | 2.16 µs | 2.11 µs | 15.3 µs | 8.97 µs | 48.2 MiB |
-| SystemDataSQLite Memory | 2.57 µs (1.22× slower) | 183 ns (1.74× faster) | 1.43 µs (1.19× slower) | 1.72 µs (1.4× slower) | 1.65 µs (1.23× slower) | 1.61 µs (1.19× slower) | 7.61 µs (1.27× slower) | 5.49 µs (1.17× slower) | — |
-| SystemDataSQLite File | 4.92 µs (≈ same) | 181 ns (1.76× faster) | 2.09 µs (≈ same) | 2.07 µs (≈ same) | 2.13 µs (≈ same) | 2.12 µs (≈ same) | 14.7 µs (≈ same) | 8.54 µs (1.05× faster) | 48.2 MiB |
-| Doublets United Volatile | 1.75 µs (≈ same) | 7.57 ns (41.9× faster) | 168 ns (7.11× faster) | 772 ns (1.59× faster) | 890 ns (1.51× faster) | 923 ns (1.47× faster) | 5.93 µs (≈ same) | 2.48 µs (1.9× faster) | — |
-| Doublets United NonVolatile | 2.16 µs (2.32× faster) | 8.13 ns (39.3× faster) | 168 ns (12.1× faster) | 817 ns (2.49× faster) | 973 ns (2.22× faster) | 953 ns (2.21× faster) | 5.64 µs (2.72× faster) | 2.28 µs (3.93× faster) | 64.0 MiB |
-| Doublets Split Volatile | 384 ns (5.51× faster) | 8.12 ns (39× faster) | 310 ns (3.86× faster) | 459 ns (2.67× faster) | 342 ns (3.93× faster) | 329 ns (4.11× faster) | 736 ns (8.17× faster) | 579 ns (8.13× faster) | — |
-| Doublets Split NonVolatile | 421 ns (12× faster) | 7.81 ns (40.9× faster) | 313 ns (6.53× faster) | 441 ns (4.61× faster) | 331 ns (6.53× faster) | 325 ns (6.47× faster) | 709 ns (21.6× faster) | 556 ns (16.1× faster) | 80.0 MiB |
+| SQLite Memory | 2.45 µs | 308 ns | 1.35 µs | 1.58 µs | 1.62 µs | 1.63 µs | 7.82 µs | 5.49 µs | — |
+| SQLite File | 4.98 µs | 307 ns | 2.01 µs | 2.05 µs | 2.11 µs | 2.12 µs | 14.8 µs | 8.59 µs | 48.2 MiB |
+| SystemDataSQLite Memory | 2.56 µs (≈ same) | 184 ns (1.68× faster) | 1.47 µs (1.09× slower) | 1.7 µs (1.08× slower) | 1.67 µs (≈ same) | 1.6 µs (≈ same) | 7.4 µs (1.06× faster) | 5.33 µs (≈ same) | — |
+| SystemDataSQLite File | 4.84 µs (≈ same) | 180 ns (1.71× faster) | 2.02 µs (≈ same) | 2.1 µs (≈ same) | 2.17 µs (≈ same) | 2.14 µs (≈ same) | 14.9 µs (≈ same) | 8.52 µs (≈ same) | 48.2 MiB |
+| Doublets United Volatile | 2.19 µs (1.11× faster) | 6.4 ns (48.1× faster) | 164 ns (8.24× faster) | 859 ns (1.84× faster) | 1.14 µs (1.41× faster) | 1.09 µs (1.49× faster) | 6.01 µs (1.3× faster) | 2.53 µs (2.17× faster) | — |
+| Doublets United NonVolatile | 2.34 µs (2.13× faster) | 6.37 ns (48.2× faster) | 167 ns (12× faster) | 761 ns (2.7× faster) | 1 µs (2.11× faster) | 965 ns (2.19× faster) | 5.64 µs (2.63× faster) | 2.38 µs (3.61× faster) | 64.0 MiB |
+| Doublets Split Volatile | 375 ns (6.51× faster) | 6.28 ns (49.1× faster) | 308 ns (4.4× faster) | 465 ns (3.4× faster) | 329 ns (4.92× faster) | 332 ns (4.9× faster) | 727 ns (10.7× faster) | 620 ns (8.85× faster) | — |
+| Doublets Split NonVolatile | 402 ns (12.4× faster) | 6.65 ns (46.2× faster) | 301 ns (6.66× faster) | 456 ns (4.51× faster) | 327 ns (6.45× faster) | 323 ns (6.54× faster) | 701 ns (21.2× faster) | 594 ns (14.5× faster) | 80.0 MiB |
 
 ##### 10,000,000 links
 
-_1 repetition after a warm-up, median time per operation. SQLite 3.53.4; Platform.Data.Doublets 1.0.0; .NET SDK 11.0.100. Ubuntu 24.04.5 LTS, AMD EPYC 9V74 80-Core Processor, 4 cores, 16 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47699341341) on 2026-12-06._
+_1 repetition after a warm-up, median time per operation. SQLite 3.54.1; Platform.Data.Doublets 1.0.1; .NET SDK 11.0.100. Ubuntu 26.04.1 LTS, AMD EPYC 9V74 80-Core Processor, 4 cores, 16 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711986012) on 2026-12-06._
 
 | Storage | Create | Read all | Read by id | Search (from, to) | Read by from | Read by to | Update | Delete | File size |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| SQLite Memory | 4.51 µs | 346 ns | 2.16 µs | 2.32 µs | 2.31 µs | 2.29 µs | 10.1 µs | 7.25 µs | — |
-| SQLite File | 9.79 µs | 343 ns | 2.97 µs | 3.42 µs | 3.42 µs | 3.38 µs | 25 µs | 15 µs | 501.0 MiB |
-| SystemDataSQLite Memory | 4.18 µs (1.08× faster) | 263 ns (1.31× faster) | 2.25 µs (≈ same) | 2.59 µs (1.12× slower) | 2.63 µs (1.14× slower) | 2.68 µs (1.17× slower) | 11.5 µs (1.15× slower) | 8.2 µs (1.13× slower) | — |
-| SystemDataSQLite File | 10.7 µs (1.09× slower) | 269 ns (1.27× faster) | 3.22 µs (1.08× slower) | 3.7 µs (1.08× slower) | 3.55 µs (≈ same) | 3.57 µs (1.06× slower) | 25.4 µs (≈ same) | 15.5 µs (≈ same) | 501.0 MiB |
-| Doublets United Volatile | 4.04 µs (1.12× faster) | 12 ns (28.8× faster) | 210 ns (10.3× faster) | 1.48 µs (1.57× faster) | 1.82 µs (1.27× faster) | 2.21 µs (≈ same) | 11 µs (1.1× slower) | 5.47 µs (1.32× faster) | — |
-| Doublets United NonVolatile | 6.28 µs (1.56× faster) | 14.9 ns (23× faster) | 222 ns (13.4× faster) | 2 µs (1.71× faster) | 2.25 µs (1.52× faster) | 2.27 µs (1.49× faster) | 11.5 µs (2.18× faster) | 5.21 µs (2.88× faster) | 640.0 MiB |
-| Doublets Split Volatile | 552 ns (8.18× faster) | 12.4 ns (27.9× faster) | 384 ns (5.62× faster) | 590 ns (3.93× faster) | 391 ns (5.9× faster) | 398 ns (5.76× faster) | 975 ns (10.3× faster) | 820 ns (8.84× faster) | — |
-| Doublets Split NonVolatile | 2.12 µs (4.61× faster) | 12.6 ns (27.3× faster) | 385 ns (7.7× faster) | 596 ns (5.74× faster) | 407 ns (8.4× faster) | 419 ns (8.07× faster) | 1.02 µs (24.4× faster) | 806 ns (18.6× faster) | 800.0 MiB |
+| SQLite Memory | 4.65 µs | 386 ns | 2.26 µs | 2.49 µs | 2.58 µs | 2.53 µs | 10.8 µs | 8.17 µs | — |
+| SQLite File | 12.5 µs | 391 ns | 3.55 µs | 4.2 µs | 4.06 µs | 3.92 µs | 30.5 µs | 18.5 µs | 501.0 MiB |
+| SystemDataSQLite Memory | 4.73 µs (≈ same) | 293 ns (1.32× faster) | 2.34 µs (≈ same) | 2.69 µs (1.08× slower) | 2.65 µs (≈ same) | 2.63 µs (≈ same) | 10.5 µs (≈ same) | 7.71 µs (1.06× faster) | — |
+| SystemDataSQLite File | 12.4 µs (≈ same) | 296 ns (1.32× faster) | 3.63 µs (≈ same) | 4.29 µs (≈ same) | 4.17 µs (≈ same) | 4.14 µs (1.06× slower) | 30.7 µs (≈ same) | 18.8 µs (≈ same) | 501.0 MiB |
+| Doublets United Volatile | 4.41 µs (1.05× faster) | 16.9 ns (22.8× faster) | 221 ns (10.2× faster) | 1.73 µs (1.44× faster) | 2.15 µs (1.2× faster) | 2.2 µs (1.15× faster) | 11 µs (≈ same) | 5.08 µs (1.61× faster) | — |
+| Doublets United NonVolatile | 5.61 µs (2.22× faster) | 15.3 ns (25.5× faster) | 218 ns (16.3× faster) | 1.93 µs (2.17× faster) | 2.31 µs (1.76× faster) | 2.17 µs (1.81× faster) | 12.7 µs (2.4× faster) | 6.37 µs (2.9× faster) | 640.0 MiB |
+| Doublets Split Volatile | 609 ns (7.64× faster) | 13.6 ns (28.4× faster) | 391 ns (5.77× faster) | 599 ns (4.17× faster) | 406 ns (6.37× faster) | 422 ns (6.01× faster) | 1.03 µs (10.5× faster) | 890 ns (9.17× faster) | — |
+| Doublets Split NonVolatile | 1.44 µs (8.66× faster) | 13.6 ns (28.7× faster) | 400 ns (8.86× faster) | 612 ns (6.86× faster) | 409 ns (9.94× faster) | 448 ns (8.76× faster) | 1.11 µs (27.4× faster) | 850 ns (21.7× faster) | 800.0 MiB |
 
 ![C# doublets vs SQLite, 64 bit, links, linear scale](docs/benchmarks/links-csharp-64-linear.png)
 
@@ -381,37 +381,37 @@ _1 repetition after a warm-up, median time per operation. SQLite 3.53.4; Platfor
 
 ##### 100,000 blog posts
 
-_5 repetitions after a warm-up, median time per operation. SQLite 3.54.1; doublets 0.21.0; rustc 1.100.1 (20ddd0171 2026-11-25). Ubuntu 24.04.5 LTS, AMD EPYC 7763 64-Core Processor, 4 cores, 16 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47699341341) on 2026-12-06._
+_5 repetitions after a warm-up, median time per operation. SQLite 3.54.1; doublets 0.21.0; rustc 1.100.1 (20ddd0171 2026-11-25). Ubuntu 26.04.1 LTS, AMD EPYC 9V74 80-Core Processor, 4 cores, 16 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711986012) on 2026-12-06._
 
 | Storage | Create | Read all | Read by id | Delete | File size |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| SQLite Memory | 1.22 µs | 569 ns | 1.37 µs | 1.74 µs | — |
-| SQLite File | 2.01 µs | 631 ns | 2.33 µs | 6.78 µs | 78.3 MiB |
-| Doublets United Volatile Cached | 4.8 µs (3.93× slower) | 1.19 µs (2.09× slower) | 1.69 µs (1.23× slower) | 4.7 µs (2.7× slower) | — |
-| Doublets United Volatile Uncached | 89.8 µs (73.6× slower) | 9.44 µs (16.6× slower) | 10.4 µs (7.54× slower) | 4.76 µs (2.74× slower) | — |
-| Doublets United NonVolatile Cached | 4.75 µs (2.36× slower) | 1.17 µs (1.85× slower) | 1.66 µs (1.4× faster) | 4.43 µs (1.53× faster) | 32.0 MiB |
-| Doublets United NonVolatile Uncached | 89.5 µs (44.6× slower) | 9.35 µs (14.8× slower) | 10.3 µs (4.4× slower) | 4.47 µs (1.52× faster) | 32.0 MiB |
-| Doublets Split Volatile Cached | 3.63 µs (2.98× slower) | 738 ns (1.3× slower) | 535 ns (2.57× faster) | 2.53 µs (1.45× slower) | — |
-| Doublets Split Volatile Uncached | 44 µs (36× slower) | 13.1 µs (23× slower) | 13.4 µs (9.79× slower) | 2.51 µs (1.44× slower) | — |
-| Doublets Split NonVolatile Cached | 3.41 µs (1.7× slower) | 697 ns (1.1× slower) | 497 ns (4.69× faster) | 2.41 µs (2.81× faster) | 40.0 MiB |
-| Doublets Split NonVolatile Uncached | 43.7 µs (21.8× slower) | 13.7 µs (21.7× slower) | 14.3 µs (6.14× slower) | 2.55 µs (2.66× faster) | 40.0 MiB |
+| SQLite Memory | 988 ns | 525 ns | 1.35 µs | 1.81 µs | — |
+| SQLite File | 4.48 µs | 559 ns | 2.31 µs | 11.5 µs | 78.3 MiB |
+| Doublets United Volatile Cached | 8.86 µs (8.97× slower) | 1.29 µs (2.46× slower) | 2.13 µs (1.58× slower) | 10.9 µs (6.06× slower) | — |
+| Doublets United Volatile Uncached | 88.1 µs (89.2× slower) | 7.59 µs (14.5× slower) | 8.83 µs (6.55× slower) | 11.4 µs (6.3× slower) | — |
+| Doublets United NonVolatile Cached | 9.04 µs (2.02× slower) | 1.34 µs (2.4× slower) | 2.13 µs (1.08× faster) | 11.4 µs (≈ same) | 32.0 MiB |
+| Doublets United NonVolatile Uncached | 88.3 µs (19.7× slower) | 7.75 µs (13.9× slower) | 9.11 µs (3.94× slower) | 12.3 µs (1.07× slower) | 32.0 MiB |
+| Doublets Split Volatile Cached | 4.99 µs (5.05× slower) | 625 ns (1.19× slower) | 717 ns (1.88× faster) | 4.79 µs (2.65× slower) | — |
+| Doublets Split Volatile Uncached | 28.4 µs (28.7× slower) | 10.2 µs (19.5× slower) | 10.6 µs (7.86× slower) | 4.97 µs (2.75× slower) | — |
+| Doublets Split NonVolatile Cached | 5.46 µs (1.22× slower) | 644 ns (1.15× slower) | 697 ns (3.31× faster) | 5.52 µs (2.09× faster) | 40.0 MiB |
+| Doublets Split NonVolatile Uncached | 27.7 µs (6.17× slower) | 11 µs (19.6× slower) | 11.3 µs (4.9× slower) | 5.14 µs (2.25× faster) | 40.0 MiB |
 
 ##### 1,000,000 blog posts
 
-_1 repetition after a warm-up, median time per operation. SQLite 3.54.1; doublets 0.21.0; rustc 1.100.1 (20ddd0171 2026-11-25). Ubuntu 24.04.5 LTS, Intel(R) Xeon(R) 6975P-C, 4 cores, 15 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47699341341) on 2026-12-06._
+_1 repetition after a warm-up, median time per operation. SQLite 3.54.1; doublets 0.21.0; rustc 1.100.1 (20ddd0171 2026-11-25). Ubuntu 26.04.1 LTS, AMD EPYC 7763 64-Core Processor, 4 cores, 16 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711986012) on 2026-12-06._
 
 | Storage | Create | Read all | Read by id | Delete | File size |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| SQLite Memory | 817 ns | 451 ns | 1.95 µs | 2.22 µs | — |
-| SQLite File | 3.31 µs | 441 ns | 2.33 µs | 7.39 µs | 783.2 MiB |
-| Doublets United Volatile Cached | 5.9 µs (7.22× slower) | 1.39 µs (3.09× slower) | 3.19 µs (1.64× slower) | 9.76 µs (4.39× slower) | — |
-| Doublets United Volatile Uncached | 103 µs (126× slower) | 7.64 µs (16.9× slower) | 9.26 µs (4.75× slower) | 9.93 µs (4.47× slower) | — |
-| Doublets United NonVolatile Cached | 6.64 µs (2.01× slower) | 1.38 µs (3.13× slower) | 3.13 µs (1.34× slower) | 9.55 µs (1.29× slower) | 320.0 MiB |
-| Doublets United NonVolatile Uncached | 102 µs (30.9× slower) | 7.66 µs (17.4× slower) | 9.31 µs (3.99× slower) | 10.8 µs (1.46× slower) | 320.0 MiB |
-| Doublets Split Volatile Cached | 4.24 µs (5.19× slower) | 605 ns (1.34× slower) | 1.1 µs (1.77× faster) | 5.54 µs (2.49× slower) | — |
-| Doublets Split Volatile Uncached | 36.2 µs (44.3× slower) | 9.08 µs (20.1× slower) | 9.61 µs (4.93× slower) | 5.25 µs (2.36× slower) | — |
-| Doublets Split NonVolatile Cached | 5.29 µs (1.6× slower) | 620 ns (1.41× slower) | 1.14 µs (2.04× faster) | 5.69 µs (1.3× faster) | 400.0 MiB |
-| Doublets Split NonVolatile Uncached | 37.7 µs (11.4× slower) | 9.46 µs (21.5× slower) | 9.98 µs (4.28× slower) | 5.65 µs (1.31× faster) | 400.0 MiB |
+| SQLite Memory | 1.3 µs | 583 ns | 1.91 µs | 2.63 µs | — |
+| SQLite File | 3.29 µs | 620 ns | 3.49 µs | 10.1 µs | 783.2 MiB |
+| Doublets United Volatile Cached | 15 µs (11.5× slower) | 1.59 µs (2.73× slower) | 3.12 µs (1.64× slower) | 19.2 µs (7.28× slower) | — |
+| Doublets United Volatile Uncached | 146 µs (112× slower) | 10 µs (17.2× slower) | 11.9 µs (6.23× slower) | 18.7 µs (7.11× slower) | — |
+| Doublets United NonVolatile Cached | 16 µs (4.87× slower) | 1.62 µs (2.61× slower) | 3.08 µs (1.13× faster) | 20.4 µs (2.02× slower) | 320.0 MiB |
+| Doublets United NonVolatile Uncached | 153 µs (46.4× slower) | 10.2 µs (16.4× slower) | 12 µs (3.43× slower) | 18.9 µs (1.87× slower) | 320.0 MiB |
+| Doublets Split Volatile Cached | 8.72 µs (6.7× slower) | 845 ns (1.45× slower) | 974 ns (1.96× faster) | 10.5 µs (3.98× slower) | — |
+| Doublets Split Volatile Uncached | 49.4 µs (38× slower) | 13.4 µs (23× slower) | 14.1 µs (7.42× slower) | 10.6 µs (4.01× slower) | — |
+| Doublets Split NonVolatile Cached | 9.87 µs (3× slower) | 824 ns (1.33× slower) | 996 ns (3.5× faster) | 10.3 µs (≈ same) | 400.0 MiB |
+| Doublets Split NonVolatile Uncached | 53.6 µs (16.3× slower) | 14.4 µs (23.2× slower) | 14.9 µs (4.28× slower) | 11.8 µs (1.17× slower) | 400.0 MiB |
 
 ![Rust doublets vs SQLite, 32 bit, objects, linear scale](docs/benchmarks/objects-rust-32-linear.png)
 
@@ -421,37 +421,37 @@ _1 repetition after a warm-up, median time per operation. SQLite 3.54.1; doublet
 
 ##### 100,000 blog posts
 
-_5 repetitions after a warm-up, median time per operation. SQLite 3.54.1; doublets 0.21.0; rustc 1.100.1 (20ddd0171 2026-11-25). Ubuntu 24.04.5 LTS, AMD EPYC 9V74 80-Core Processor, 4 cores, 16 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47699341341) on 2026-12-06._
+_5 repetitions after a warm-up, median time per operation. SQLite 3.54.1; doublets 0.21.0; rustc 1.100.1 (20ddd0171 2026-11-25). Ubuntu 26.04.1 LTS, INTEL(R) XEON(R) PLATINUM 8573C, 4 cores, 16 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711986012) on 2026-12-06._
 
 | Storage | Create | Read all | Read by id | Delete | File size |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| SQLite Memory | 994 ns | 517 ns | 1.19 µs | 1.67 µs | — |
-| SQLite File | 5.6 µs | 546 ns | 2.24 µs | 14.6 µs | 78.3 MiB |
-| Doublets United Volatile Cached | 4.59 µs (4.62× slower) | 1.31 µs (2.53× slower) | 2.14 µs (1.8× slower) | 6.64 µs (3.97× slower) | — |
-| Doublets United Volatile Uncached | 68.6 µs (69× slower) | 7.77 µs (15× slower) | 8.88 µs (7.47× slower) | 6.44 µs (3.86× slower) | — |
-| Doublets United NonVolatile Cached | 4.49 µs (1.25× faster) | 1.33 µs (2.43× slower) | 2.07 µs (1.08× faster) | 5.75 µs (2.54× faster) | 64.0 MiB |
-| Doublets United NonVolatile Uncached | 69.2 µs (12.4× slower) | 7.86 µs (14.4× slower) | 9.07 µs (4.06× slower) | 5.81 µs (2.51× faster) | 64.0 MiB |
-| Doublets Split Volatile Cached | 3.4 µs (3.42× slower) | 696 ns (1.34× slower) | 695 ns (1.71× faster) | 3.29 µs (1.97× slower) | — |
-| Doublets Split Volatile Uncached | 25.1 µs (25.2× slower) | 13.5 µs (26× slower) | 14.3 µs (12.1× slower) | 3.3 µs (1.98× slower) | — |
-| Doublets Split NonVolatile Cached | 3.2 µs (1.75× faster) | 732 ns (1.34× slower) | 716 ns (3.12× faster) | 3.29 µs (4.44× faster) | 80.0 MiB |
-| Doublets Split NonVolatile Uncached | 25.4 µs (4.53× slower) | 13.8 µs (25.2× slower) | 14.4 µs (6.45× slower) | 3.56 µs (4.1× faster) | 80.0 MiB |
+| SQLite Memory | 959 ns | 498 ns | 1.42 µs | 1.57 µs | — |
+| SQLite File | 4.31 µs | 529 ns | 1.8 µs | 10.8 µs | 78.3 MiB |
+| Doublets United Volatile Cached | 10.3 µs (10.8× slower) | 1.49 µs (2.98× slower) | 2.34 µs (1.65× slower) | 11.2 µs (7.15× slower) | — |
+| Doublets United Volatile Uncached | 130 µs (136× slower) | 9.73 µs (19.5× slower) | 11.3 µs (7.9× slower) | 10.9 µs (6.91× slower) | — |
+| Doublets United NonVolatile Cached | 10 µs (2.33× slower) | 1.45 µs (2.75× slower) | 2.28 µs (1.27× slower) | 10.2 µs (≈ same) | 64.0 MiB |
+| Doublets United NonVolatile Uncached | 131 µs (30.5× slower) | 9.75 µs (18.4× slower) | 11.3 µs (6.27× slower) | 10.5 µs (≈ same) | 64.0 MiB |
+| Doublets Split Volatile Cached | 5.65 µs (5.89× slower) | 835 ns (1.68× slower) | 822 ns (1.73× faster) | 5.36 µs (3.41× slower) | — |
+| Doublets Split Volatile Uncached | 42.9 µs (44.7× slower) | 16.6 µs (33.4× slower) | 17.2 µs (12.1× slower) | 5.14 µs (3.27× slower) | — |
+| Doublets Split NonVolatile Cached | 4.98 µs (1.15× slower) | 785 ns (1.48× slower) | 728 ns (2.47× faster) | 4.59 µs (2.35× faster) | 80.0 MiB |
+| Doublets Split NonVolatile Uncached | 42.5 µs (9.86× slower) | 16.6 µs (31.4× slower) | 17.2 µs (9.58× slower) | 4.78 µs (2.26× faster) | 80.0 MiB |
 
 ##### 1,000,000 blog posts
 
-_1 repetition after a warm-up, median time per operation. SQLite 3.54.1; doublets 0.21.0; rustc 1.100.1 (20ddd0171 2026-11-25). Ubuntu 24.04.5 LTS, Intel(R) Xeon(R) 6975P-C, 4 cores, 15 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47699341341) on 2026-12-06._
+_1 repetition after a warm-up, median time per operation. SQLite 3.54.1; doublets 0.21.0; rustc 1.100.1 (20ddd0171 2026-11-25). Ubuntu 26.04.1 LTS, AMD EPYC 9V74 80-Core Processor, 4 cores, 16 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711986012) on 2026-12-06._
 
 | Storage | Create | Read all | Read by id | Delete | File size |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| SQLite Memory | 829 ns | 449 ns | 2.22 µs | 2.65 µs | — |
-| SQLite File | 3.35 µs | 442 ns | 2.51 µs | 7.87 µs | 783.2 MiB |
-| Doublets United Volatile Cached | 7.7 µs (9.28× slower) | 1.69 µs (3.77× slower) | 3.97 µs (1.78× slower) | 14.3 µs (5.4× slower) | — |
-| Doublets United Volatile Uncached | 103 µs (124× slower) | 8.26 µs (18.4× slower) | 11.1 µs (5× slower) | 13.7 µs (5.17× slower) | — |
-| Doublets United NonVolatile Cached | 9.04 µs (2.7× slower) | 1.64 µs (3.71× slower) | 3.7 µs (1.47× slower) | 13.6 µs (1.72× slower) | 640.0 MiB |
-| Doublets United NonVolatile Uncached | 110 µs (32.9× slower) | 8.39 µs (19× slower) | 11.1 µs (4.42× slower) | 13.7 µs (1.74× slower) | 640.0 MiB |
-| Doublets Split Volatile Cached | 5.39 µs (6.5× slower) | 726 ns (1.62× slower) | 1.29 µs (1.73× faster) | 6.61 µs (2.5× slower) | — |
-| Doublets Split Volatile Uncached | 38.1 µs (45.9× slower) | 13.7 µs (30.5× slower) | 14.7 µs (6.59× slower) | 7.07 µs (2.67× slower) | — |
-| Doublets Split NonVolatile Cached | 7.11 µs (2.12× slower) | 716 ns (1.62× slower) | 1.29 µs (1.94× faster) | 7.42 µs (1.06× faster) | 800.0 MiB |
-| Doublets Split NonVolatile Uncached | 40.5 µs (12.1× slower) | 14.8 µs (33.5× slower) | 15.2 µs (6.04× slower) | 6.64 µs (1.19× faster) | 800.0 MiB |
+| SQLite Memory | 1.06 µs | 550 ns | 1.78 µs | 2.57 µs | — |
+| SQLite File | 5.39 µs | 520 ns | 3.41 µs | 16.9 µs | 783.2 MiB |
+| Doublets United Volatile Cached | 14.6 µs (13.8× slower) | 1.95 µs (3.55× slower) | 3.92 µs (2.19× slower) | 21.7 µs (8.47× slower) | — |
+| Doublets United Volatile Uncached | 143 µs (135× slower) | 8.38 µs (15.2× slower) | 10.8 µs (6.08× slower) | 22 µs (8.59× slower) | — |
+| Doublets United NonVolatile Cached | 17.2 µs (3.19× slower) | 1.96 µs (3.77× slower) | 3.89 µs (1.14× slower) | 22.8 µs (1.36× slower) | 640.0 MiB |
+| Doublets United NonVolatile Uncached | 148 µs (27.5× slower) | 8.41 µs (16.2× slower) | 11 µs (3.22× slower) | 22.8 µs (1.35× slower) | 640.0 MiB |
+| Doublets Split Volatile Cached | 8.32 µs (7.85× slower) | 974 ns (1.77× slower) | 1.19 µs (1.5× faster) | 12.5 µs (4.88× slower) | — |
+| Doublets Split Volatile Uncached | 29.8 µs (28.1× slower) | 13.8 µs (25× slower) | 14.4 µs (8.06× slower) | 13.1 µs (5.09× slower) | — |
+| Doublets Split NonVolatile Cached | 12.3 µs (2.28× slower) | 1.09 µs (2.09× slower) | 1.23 µs (2.78× faster) | 13.7 µs (1.23× faster) | 800.0 MiB |
+| Doublets Split NonVolatile Uncached | 34.3 µs (6.37× slower) | 13.9 µs (26.7× slower) | 14.4 µs (4.23× slower) | 13 µs (1.3× faster) | 800.0 MiB |
 
 ![Rust doublets vs SQLite, 64 bit, objects, linear scale](docs/benchmarks/objects-rust-64-linear.png)
 
@@ -463,43 +463,43 @@ _1 repetition after a warm-up, median time per operation. SQLite 3.54.1; doublet
 
 ##### 100,000 blog posts
 
-_5 repetitions after a warm-up, median time per operation. SQLite 3.53.4; Platform.Data.Doublets 1.0.0; .NET SDK 11.0.100. Ubuntu 24.04.5 LTS, AMD EPYC 9V45 96-Core Processor, 4 cores, 16 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47699341341) on 2026-12-06. PostgreSQL 18.3 (Debian 18.3-1.pgdg13+1); Npgsql.EntityFrameworkCore.PostgreSQL 10.0.4.0; EF Core 10.0.15.0._
+_5 repetitions after a warm-up, median time per operation. SQLite 3.54.1; Platform.Data.Doublets 1.0.1; .NET SDK 11.0.100. Ubuntu 26.04.1 LTS, AMD EPYC 9V74 80-Core Processor, 4 cores, 16 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711986012) on 2026-12-06. PostgreSQL 19.0 (Debian 19.0-2.pgdg13+1); Npgsql.EntityFrameworkCore.PostgreSQL 11.0.0.0; EF Core 11.0.0.0._
 
 | Storage | Create | Read all | Read by id | Delete | File size | Server relations |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| PostgreSQL EFCore | 320 µs | 2.93 µs | 157 µs | 134 µs | — | 80.3 MiB |
-| SQLite Memory | 3.5 µs | 2.82 µs | 4.04 µs | 2.12 µs | — | — |
-| SQLite File | 7.72 µs | 2.77 µs | 4.58 µs | 9.6 µs | 78.3 MiB | — |
-| SystemDataSQLite Memory | 3.17 µs (1.1× faster) | 2.67 µs (1.05× faster) | 3.96 µs (≈ same) | 1.78 µs (1.19× faster) | — | — |
-| SystemDataSQLite File | 7.66 µs (≈ same) | 2.67 µs (≈ same) | 4.69 µs (≈ same) | 9.45 µs (≈ same) | 78.3 MiB | — |
-| Doublets United Volatile Cached | 13.1 µs (3.75× slower) | 8.24 µs (2.92× slower) | 4.48 µs (1.11× slower) | 9.98 µs (4.71× slower) | — | — |
-| Doublets United Volatile Uncached | 118 µs (33.7× slower) | 220 µs (78.2× slower) | 226 µs (55.9× slower) | 9.23 µs (4.35× slower) | — | — |
-| Doublets United NonVolatile Cached | 11.9 µs (1.54× slower) | 7.35 µs (2.65× slower) | 3.88 µs (1.18× faster) | 8.13 µs (1.18× faster) | 32.0 MiB | — |
-| Doublets United NonVolatile Uncached | 113 µs (14.7× slower) | 212 µs (76.7× slower) | 213 µs (46.4× slower) | 8.26 µs (1.16× faster) | 32.0 MiB | — |
-| Doublets Split Volatile Cached | 7.87 µs (2.25× slower) | 8.31 µs (2.95× slower) | 3.64 µs (1.11× faster) | 4.86 µs (2.29× slower) | — | — |
-| Doublets Split Volatile Uncached | 82 µs (23.4× slower) | 282 µs (100× slower) | 286 µs (70.7× slower) | 5.17 µs (2.44× slower) | — | — |
-| Doublets Split NonVolatile Cached | 7.81 µs (≈ same) | 8.34 µs (3.01× slower) | 3.62 µs (1.27× faster) | 4.62 µs (2.08× faster) | 40.0 MiB | — |
-| Doublets Split NonVolatile Uncached | 82.5 µs (10.7× slower) | 279 µs (101× slower) | 287 µs (62.5× slower) | 5.49 µs (1.75× faster) | 40.0 MiB | — |
+| PostgreSQL EFCore | 395 µs | 3.5 µs | 205 µs | 191 µs | — | 80.3 MiB |
+| SQLite Memory | 4.67 µs | 3.38 µs | 4.49 µs | 2.17 µs | — | — |
+| SQLite File | 8.08 µs | 3.46 µs | 5.65 µs | 11.8 µs | 78.3 MiB | — |
+| SystemDataSQLite Memory | 4.11 µs (1.14× faster) | 3.49 µs (≈ same) | 4.88 µs (1.09× slower) | 1.84 µs (1.18× faster) | — | — |
+| SystemDataSQLite File | 7.77 µs (≈ same) | 3.36 µs (≈ same) | 5.9 µs (≈ same) | 11.7 µs (≈ same) | 78.3 MiB | — |
+| Doublets United Volatile Cached | 15.9 µs (3.41× slower) | 9.24 µs (2.73× slower) | 5.26 µs (1.17× slower) | 9.24 µs (4.26× slower) | — | — |
+| Doublets United Volatile Uncached | 168 µs (36× slower) | 260 µs (76.8× slower) | 273 µs (60.8× slower) | 9.44 µs (4.35× slower) | — | — |
+| Doublets United NonVolatile Cached | 16 µs (1.98× slower) | 9.19 µs (2.66× slower) | 5.28 µs (1.07× faster) | 9.42 µs (1.25× faster) | 32.0 MiB | — |
+| Doublets United NonVolatile Uncached | 161 µs (19.9× slower) | 248 µs (71.8× slower) | 251 µs (44.4× slower) | 9.42 µs (1.25× faster) | 32.0 MiB | — |
+| Doublets Split Volatile Cached | 9.39 µs (2.01× slower) | 9.9 µs (2.92× slower) | 4.52 µs (≈ same) | 5.7 µs (2.63× slower) | — | — |
+| Doublets Split Volatile Uncached | 96 µs (20.6× slower) | 325 µs (96.1× slower) | 334 µs (74.4× slower) | 5.86 µs (2.7× slower) | — | — |
+| Doublets Split NonVolatile Cached | 11.4 µs (1.41× slower) | 10.7 µs (3.11× slower) | 5.01 µs (1.13× faster) | 7.34 µs (1.61× faster) | 40.0 MiB | — |
+| Doublets Split NonVolatile Uncached | 110 µs (13.6× slower) | 339 µs (98× slower) | 345 µs (61.1× slower) | 6.88 µs (1.71× faster) | 40.0 MiB | — |
 
 ##### 1,000,000 blog posts
 
-_1 repetition after a warm-up, median time per operation. SQLite 3.53.4; Platform.Data.Doublets 1.0.0; .NET SDK 11.0.100. Ubuntu 24.04.5 LTS, AMD EPYC 9V74 80-Core Processor, 4 cores, 16 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47699341341) on 2026-12-06. PostgreSQL 18.3 (Debian 18.3-1.pgdg13+1); Npgsql.EntityFrameworkCore.PostgreSQL 10.0.4.0; EF Core 10.0.15.0._
+_1 repetition after a warm-up, median time per operation. SQLite 3.54.1; Platform.Data.Doublets 1.0.1; .NET SDK 11.0.100. Ubuntu 26.04.1 LTS, AMD EPYC 7763 64-Core Processor, 4 cores, 16 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711986012) on 2026-12-07. PostgreSQL 19.0 (Debian 19.0-2.pgdg13+1); Npgsql.EntityFrameworkCore.PostgreSQL 11.0.0.0; EF Core 11.0.0.0._
 
 | Storage | Create | Read all | Read by id | Delete | File size | Server relations |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| PostgreSQL EFCore | 418 µs | 8.69 µs | 239 µs | 261 µs | — | 802.9 MiB |
-| SQLite Memory | 4.7 µs | 3.84 µs | 5.7 µs | 3.13 µs | — | — |
-| SQLite File | 8.8 µs | 3.78 µs | 7.39 µs | 15.8 µs | 783.2 MiB | — |
-| SystemDataSQLite Memory | 4.25 µs (1.1× faster) | 3.61 µs (1.06× faster) | 5.91 µs (≈ same) | 2.88 µs (1.09× faster) | — | — |
-| SystemDataSQLite File | 8.9 µs (≈ same) | 3.67 µs (≈ same) | 7.65 µs (≈ same) | 13.9 µs (1.14× faster) | 783.2 MiB | — |
-| Doublets United Volatile Cached | 20 µs (4.26× slower) | 10.9 µs (2.82× slower) | 7.29 µs (1.28× slower) | 16.4 µs (5.25× slower) | — | — |
-| Doublets United Volatile Uncached | 210 µs (44.8× slower) | 286 µs (74.5× slower) | 289 µs (50.7× slower) | 15.4 µs (4.91× slower) | — | — |
-| Doublets United NonVolatile Cached | 26.5 µs (3.01× slower) | 10.7 µs (2.84× slower) | 7.03 µs (1.05× faster) | 17 µs (1.08× slower) | 320.0 MiB | — |
-| Doublets United NonVolatile Uncached | 230 µs (26.1× slower) | 284 µs (75.1× slower) | 285 µs (38.5× slower) | 15.4 µs (≈ same) | 320.0 MiB | — |
-| Doublets Split Volatile Cached | 12.4 µs (2.65× slower) | 11.6 µs (3.01× slower) | 6.65 µs (1.17× slower) | 10.7 µs (3.41× slower) | — | — |
-| Doublets Split Volatile Uncached | 110 µs (23.3× slower) | 358 µs (93× slower) | 365 µs (64.1× slower) | 11.2 µs (3.59× slower) | — | — |
-| Doublets Split NonVolatile Cached | 20.6 µs (2.34× slower) | 11.9 µs (3.16× slower) | 6.91 µs (1.07× faster) | 11.5 µs (1.37× faster) | 400.0 MiB | — |
-| Doublets Split NonVolatile Uncached | 126 µs (14.3× slower) | 360 µs (95.3× slower) | 363 µs (49.1× slower) | 11.4 µs (1.38× faster) | 400.0 MiB | — |
+| PostgreSQL EFCore | 568 µs | 5.41 µs | 290 µs | 286 µs | — | 802.9 MiB |
+| SQLite Memory | 6.26 µs | 3.82 µs | 5.62 µs | 3 µs | — | — |
+| SQLite File | 8.24 µs | 3.89 µs | 7.38 µs | 11.4 µs | 783.2 MiB | — |
+| SystemDataSQLite Memory | 4.83 µs (1.29× faster) | 3.72 µs (≈ same) | 5.99 µs (1.07× slower) | 2.81 µs (1.07× faster) | — | — |
+| SystemDataSQLite File | 7.33 µs (1.12× faster) | 3.82 µs (≈ same) | 7.71 µs (≈ same) | 13.2 µs (1.15× slower) | 783.2 MiB | — |
+| Doublets United Volatile Cached | 22.8 µs (3.64× slower) | 11.9 µs (3.11× slower) | 6.43 µs (1.15× slower) | 15.6 µs (5.2× slower) | — | — |
+| Doublets United Volatile Uncached | 231 µs (37× slower) | 330 µs (86.4× slower) | 338 µs (60.2× slower) | 15.6 µs (5.21× slower) | — | — |
+| Doublets United NonVolatile Cached | 26.6 µs (3.23× slower) | 12.2 µs (3.13× slower) | 6.52 µs (1.13× faster) | 16.4 µs (1.44× slower) | 320.0 MiB | — |
+| Doublets United NonVolatile Uncached | 241 µs (29.3× slower) | 327 µs (84.1× slower) | 328 µs (44.5× slower) | 15.4 µs (1.35× slower) | 320.0 MiB | — |
+| Doublets Split Volatile Cached | 14 µs (2.24× slower) | 12.8 µs (3.36× slower) | 6.1 µs (1.09× slower) | 11.1 µs (3.71× slower) | — | — |
+| Doublets Split Volatile Uncached | 125 µs (20× slower) | 396 µs (104× slower) | 396 µs (70.5× slower) | 11.1 µs (3.72× slower) | — | — |
+| Doublets Split NonVolatile Cached | 17.9 µs (2.17× slower) | 12.8 µs (3.29× slower) | 6.02 µs (1.22× faster) | 11.1 µs (≈ same) | 400.0 MiB | — |
+| Doublets Split NonVolatile Uncached | 135 µs (16.4× slower) | 396 µs (102× slower) | 396 µs (53.7× slower) | 11 µs (≈ same) | 400.0 MiB | — |
 
 ![C# doublets vs SQLite, 32 bit, objects, linear scale](docs/benchmarks/objects-csharp-32-linear.png)
 
@@ -509,43 +509,43 @@ _1 repetition after a warm-up, median time per operation. SQLite 3.53.4; Platfor
 
 ##### 100,000 blog posts
 
-_5 repetitions after a warm-up, median time per operation. SQLite 3.53.4; Platform.Data.Doublets 1.0.0; .NET SDK 11.0.100. Ubuntu 24.04.5 LTS, Intel(R) Xeon(R) 6973P-C, 4 cores, 16 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47699341341) on 2026-12-06. PostgreSQL 18.3 (Debian 18.3-1.pgdg13+1); Npgsql.EntityFrameworkCore.PostgreSQL 10.0.4.0; EF Core 10.0.15.0._
+_5 repetitions after a warm-up, median time per operation. SQLite 3.54.1; Platform.Data.Doublets 1.0.1; .NET SDK 11.0.100. Ubuntu 26.04.1 LTS, AMD EPYC 7763 64-Core Processor, 4 cores, 16 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711986012) on 2026-12-06. PostgreSQL 19.0 (Debian 19.0-2.pgdg13+1); Npgsql.EntityFrameworkCore.PostgreSQL 11.0.0.0; EF Core 11.0.0.0._
 
 | Storage | Create | Read all | Read by id | Delete | File size | Server relations |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| PostgreSQL EFCore | 351 µs | 3.54 µs | 190 µs | 166 µs | — | 80.3 MiB |
-| SQLite Memory | 4.16 µs | 3.44 µs | 4.71 µs | 2.14 µs | — | — |
-| SQLite File | 8.33 µs | 3.45 µs | 5.03 µs | 10.1 µs | 78.3 MiB | — |
-| SystemDataSQLite Memory | 3.92 µs (1.06× faster) | 3.36 µs (≈ same) | 4.93 µs (≈ same) | 2.28 µs (1.07× slower) | — | — |
-| SystemDataSQLite File | 8.1 µs (≈ same) | 3.35 µs (≈ same) | 5.03 µs (≈ same) | 10.1 µs (≈ same) | 78.3 MiB | — |
-| Doublets United Volatile Cached | 19 µs (4.56× slower) | 11.3 µs (3.3× slower) | 5.23 µs (1.11× slower) | 13.5 µs (6.3× slower) | — | — |
-| Doublets United Volatile Uncached | 174 µs (41.9× slower) | 318 µs (92.3× slower) | 319 µs (67.7× slower) | 13.8 µs (6.44× slower) | — | — |
-| Doublets United NonVolatile Cached | 19.1 µs (2.29× slower) | 11.1 µs (3.21× slower) | 5.08 µs (≈ same) | 14.2 µs (1.41× slower) | 64.0 MiB | — |
-| Doublets United NonVolatile Uncached | 175 µs (21× slower) | 333 µs (96.7× slower) | 342 µs (68.1× slower) | 15.1 µs (1.5× slower) | 64.0 MiB | — |
-| Doublets Split Volatile Cached | 11.9 µs (2.85× slower) | 12.8 µs (3.72× slower) | 5.14 µs (1.09× slower) | 7.33 µs (3.43× slower) | — | — |
-| Doublets Split Volatile Uncached | 125 µs (30× slower) | 415 µs (121× slower) | 426 µs (90.6× slower) | 6.66 µs (3.12× slower) | — | — |
-| Doublets Split NonVolatile Cached | 10.8 µs (1.3× slower) | 12.4 µs (3.58× slower) | 4.47 µs (1.13× faster) | 6.06 µs (1.66× faster) | 80.0 MiB | — |
-| Doublets Split NonVolatile Uncached | 119 µs (14.3× slower) | 404 µs (117× slower) | 395 µs (78.7× slower) | 6.54 µs (1.54× faster) | 80.0 MiB | — |
+| PostgreSQL EFCore | 576 µs | 4.31 µs | 284 µs | 261 µs | — | 80.3 MiB |
+| SQLite Memory | 5.52 µs | 3.83 µs | 5.14 µs | 2.44 µs | — | — |
+| SQLite File | 6.35 µs | 3.93 µs | 6.3 µs | 7.84 µs | 78.3 MiB | — |
+| SystemDataSQLite Memory | 4.79 µs (1.15× faster) | 3.74 µs (≈ same) | 5.46 µs (1.06× slower) | 2.13 µs (1.14× faster) | — | — |
+| SystemDataSQLite File | 5.84 µs (1.09× faster) | 4.55 µs (1.16× slower) | 6.59 µs (≈ same) | 7.84 µs (≈ same) | 78.3 MiB | — |
+| Doublets United Volatile Cached | 21.6 µs (3.92× slower) | 12.2 µs (3.18× slower) | 5.74 µs (1.12× slower) | 13.5 µs (5.52× slower) | — | — |
+| Doublets United Volatile Uncached | 204 µs (37× slower) | 363 µs (94.7× slower) | 380 µs (74× slower) | 13.5 µs (5.53× slower) | — | — |
+| Doublets United NonVolatile Cached | 22.9 µs (3.61× slower) | 12.4 µs (3.15× slower) | 5.98 µs (1.05× faster) | 13.8 µs (1.76× slower) | 64.0 MiB | — |
+| Doublets United NonVolatile Uncached | 203 µs (31.9× slower) | 365 µs (92.9× slower) | 370 µs (58.7× slower) | 14 µs (1.79× slower) | 64.0 MiB | — |
+| Doublets Split Volatile Cached | 12.3 µs (2.22× slower) | 12.6 µs (3.29× slower) | 5.5 µs (1.07× slower) | 9.11 µs (3.73× slower) | — | — |
+| Doublets Split Volatile Uncached | 125 µs (22.6× slower) | 403 µs (105× slower) | 409 µs (79.6× slower) | 9.12 µs (3.74× slower) | — | — |
+| Doublets Split NonVolatile Cached | 12.9 µs (2.03× slower) | 12.5 µs (3.19× slower) | 5.18 µs (1.22× faster) | 8.41 µs (1.07× slower) | 80.0 MiB | — |
+| Doublets Split NonVolatile Uncached | 127 µs (20× slower) | 406 µs (103× slower) | 414 µs (65.7× slower) | 9.04 µs (1.15× slower) | 80.0 MiB | — |
 
 ##### 1,000,000 blog posts
 
-_1 repetition after a warm-up, median time per operation. SQLite 3.53.4; Platform.Data.Doublets 1.0.0; .NET SDK 11.0.100. Ubuntu 24.04.5 LTS, Intel(R) Xeon(R) 6975P-C, 4 cores, 15 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47699341341) on 2026-12-06. PostgreSQL 18.3 (Debian 18.3-1.pgdg13+1); Npgsql.EntityFrameworkCore.PostgreSQL 10.0.4.0; EF Core 10.0.15.0._
+_1 repetition after a warm-up, median time per operation. SQLite 3.54.1; Platform.Data.Doublets 1.0.1; .NET SDK 11.0.100. Ubuntu 26.04.1 LTS, AMD EPYC 9V74 80-Core Processor, 4 cores, 16 GiB, [GitHub Actions run](https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711986012) on 2026-12-07. PostgreSQL 19.0 (Debian 19.0-2.pgdg13+1); Npgsql.EntityFrameworkCore.PostgreSQL 11.0.0.0; EF Core 11.0.0.0._
 
 | Storage | Create | Read all | Read by id | Delete | File size | Server relations |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| PostgreSQL EFCore | 306 µs | 6.66 µs | 156 µs | 157 µs | — | 802.9 MiB |
-| SQLite Memory | 4.21 µs | 3.47 µs | 5.12 µs | 2.84 µs | — | — |
-| SQLite File | 6.38 µs | 3.45 µs | 6.05 µs | 7.84 µs | 783.2 MiB | — |
-| SystemDataSQLite Memory | 3.86 µs (1.09× faster) | 3.31 µs (1.05× faster) | 5.58 µs (1.09× slower) | 2.82 µs (≈ same) | — | — |
-| SystemDataSQLite File | 6.32 µs (≈ same) | 3.34 µs (≈ same) | 6.28 µs (≈ same) | 8.24 µs (1.05× slower) | 783.2 MiB | — |
-| Doublets United Volatile Cached | 21.2 µs (5.03× slower) | 11.8 µs (3.41× slower) | 6.8 µs (1.33× slower) | 19.9 µs (7.02× slower) | — | — |
-| Doublets United Volatile Uncached | 213 µs (50.7× slower) | 325 µs (93.5× slower) | 314 µs (61.3× slower) | 19.8 µs (6.97× slower) | — | — |
-| Doublets United NonVolatile Cached | 30.2 µs (4.73× slower) | 12.2 µs (3.53× slower) | 6.91 µs (1.14× slower) | 20.8 µs (2.65× slower) | 640.0 MiB | — |
-| Doublets United NonVolatile Uncached | 244 µs (38.3× slower) | 361 µs (105× slower) | 382 µs (63× slower) | 21.6 µs (2.76× slower) | 640.0 MiB | — |
-| Doublets Split Volatile Cached | 13.8 µs (3.29× slower) | 13.7 µs (3.94× slower) | 7.04 µs (1.37× slower) | 12.2 µs (4.29× slower) | — | — |
-| Doublets Split Volatile Uncached | 131 µs (31.1× slower) | 418 µs (120× slower) | 441 µs (86× slower) | 12.1 µs (4.25× slower) | — | — |
-| Doublets Split NonVolatile Cached | 21.4 µs (3.35× slower) | 13.8 µs (4× slower) | 7.12 µs (1.18× slower) | 12.3 µs (1.57× slower) | 800.0 MiB | — |
-| Doublets Split NonVolatile Uncached | 140 µs (22× slower) | 411 µs (119× slower) | 445 µs (73.5× slower) | 13.5 µs (1.72× slower) | 800.0 MiB | — |
+| PostgreSQL EFCore | 390 µs | 9.67 µs | 213 µs | 272 µs | — | 802.9 MiB |
+| SQLite Memory | 4.82 µs | 3.47 µs | 5.49 µs | 3.08 µs | — | — |
+| SQLite File | 9.35 µs | 3.53 µs | 7.16 µs | 19.5 µs | 783.2 MiB | — |
+| SystemDataSQLite Memory | 4.11 µs (1.17× faster) | 3.2 µs (1.09× faster) | 5.65 µs (≈ same) | 2.9 µs (1.06× faster) | — | — |
+| SystemDataSQLite File | 8.6 µs (1.09× faster) | 3.6 µs (≈ same) | 7.38 µs (≈ same) | 18.5 µs (1.05× faster) | 783.2 MiB | — |
+| Doublets United Volatile Cached | 21.9 µs (4.55× slower) | 10.8 µs (3.1× slower) | 7.16 µs (1.31× slower) | 21.2 µs (6.87× slower) | — | — |
+| Doublets United Volatile Uncached | 220 µs (45.7× slower) | 282 µs (81.1× slower) | 302 µs (55× slower) | 22.8 µs (7.4× slower) | — | — |
+| Doublets United NonVolatile Cached | 39.8 µs (4.25× slower) | 11.2 µs (3.17× slower) | 7.88 µs (1.1× slower) | 21.3 µs (1.09× slower) | 640.0 MiB | — |
+| Doublets United NonVolatile Uncached | 259 µs (27.7× slower) | 286 µs (81.1× slower) | 288 µs (40.2× slower) | 22.6 µs (1.16× slower) | 640.0 MiB | — |
+| Doublets Split Volatile Cached | 14.2 µs (2.94× slower) | 12.2 µs (3.5× slower) | 8.33 µs (1.52× slower) | 13.7 µs (4.44× slower) | — | — |
+| Doublets Split Volatile Uncached | 117 µs (24.2× slower) | 371 µs (107× slower) | 366 µs (66.6× slower) | 13.5 µs (4.39× slower) | — | — |
+| Doublets Split NonVolatile Cached | 29.7 µs (3.17× slower) | 12.3 µs (3.48× slower) | 8.53 µs (1.19× slower) | 14.2 µs (1.37× faster) | 800.0 MiB | — |
+| Doublets Split NonVolatile Uncached | 142 µs (15.2× slower) | 369 µs (105× slower) | 369 µs (51.5× slower) | 14.1 µs (1.39× faster) | 800.0 MiB | — |
 
 ![C# doublets vs SQLite, 64 bit, objects, linear scale](docs/benchmarks/objects-csharp-64-linear.png)
 
@@ -555,9 +555,9 @@ _1 repetition after a warm-up, median time per operation. SQLite 3.53.4; Platfor
 
 Each comparison uses SQLite of matching durability and the same noise rule as the tables. Counts span the measured variants, sizes and id widths; they are not an overall speed ranking. RAM usage is not measured.
 
-- Rust, links: 172 faster, 14 slower, 6 approximately equal Doublets operation comparisons with SQLite.
-- C#, links: 184 faster, 3 slower, 5 approximately equal Doublets operation comparisons with SQLite.
-- Rust, objects: 24 faster, 104 slower, 0 approximately equal Doublets operation comparisons with SQLite.
-- C#, objects: 14 faster, 111 slower, 3 approximately equal Doublets operation comparisons with SQLite.
+- Rust, links: 177 faster, 11 slower, 4 approximately equal Doublets operation comparisons with SQLite.
+- C#, links: 191 faster, 0 slower, 1 approximately equal Doublets operation comparisons with SQLite.
+- Rust, objects: 16 faster, 108 slower, 4 approximately equal Doublets operation comparisons with SQLite.
+- C#, objects: 12 faster, 113 slower, 3 approximately equal Doublets operation comparisons with SQLite.
 <!-- markdownlint-restore -->
 <!--BENCHMARK_RESULTS_END-->

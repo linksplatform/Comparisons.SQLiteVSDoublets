@@ -6,15 +6,15 @@
   "repetitions": 1,
   "warm_up_size": 10000,
   "warm_up_seconds": 1,
-  "sqlite_version": "3.53.4",
+  "sqlite_version": "3.54.1",
   "sqlite_providers": {
     "Microsoft.Data.Sqlite": {
       "provider_version": "11.0.0.0",
-      "sqlite_version": "3.53.4"
+      "sqlite_version": "3.54.1"
     },
     "System.Data.SQLite": {
       "provider_version": "2.0.4.0",
-      "sqlite_version": "3.53.4"
+      "sqlite_version": "3.54.1"
     }
   },
   "results": [
@@ -23,35 +23,35 @@
       "file_bytes": null,
       "operations": {
         "create": {
-          "median_ns": 418426.038,
-          "min_ns": 418426.038,
-          "max_ns": 418426.038,
+          "median_ns": 567948.0718,
+          "min_ns": 567948.0718,
+          "max_ns": 567948.0718,
           "samples_ns": [
-            418426.038
+            567948.0718
           ]
         },
         "read_all": {
-          "median_ns": 8685.5,
-          "min_ns": 8685.5,
-          "max_ns": 8685.5,
+          "median_ns": 5405.3174,
+          "min_ns": 5405.3174,
+          "max_ns": 5405.3174,
           "samples_ns": [
-            8685.5
+            5405.3174
           ]
         },
         "read_by_id": {
-          "median_ns": 238642.1525,
-          "min_ns": 238642.1525,
-          "max_ns": 238642.1525,
+          "median_ns": 289858.5058,
+          "min_ns": 289858.5058,
+          "max_ns": 289858.5058,
           "samples_ns": [
-            238642.1525
+            289858.5058
           ]
         },
         "delete": {
-          "median_ns": 260823.7687,
-          "min_ns": 260823.7687,
-          "max_ns": 260823.7687,
+          "median_ns": 285766.0885,
+          "min_ns": 285766.0885,
+          "max_ns": 285766.0885,
           "samples_ns": [
-            260823.7687
+            285766.0885
           ]
         }
       },
@@ -62,35 +62,35 @@
       "file_bytes": null,
       "operations": {
         "create": {
-          "median_ns": 4697.4328,
-          "min_ns": 4697.4328,
-          "max_ns": 4697.4328,
+          "median_ns": 6255.8719,
+          "min_ns": 6255.8719,
+          "max_ns": 6255.8719,
           "samples_ns": [
-            4697.4328
+            6255.8719
           ]
         },
         "read_all": {
-          "median_ns": 3843.6755,
-          "min_ns": 3843.6755,
-          "max_ns": 3843.6755,
+          "median_ns": 3821.2439,
+          "min_ns": 3821.2439,
+          "max_ns": 3821.2439,
           "samples_ns": [
-            3843.6755
+            3821.2439
           ]
         },
         "read_by_id": {
-          "median_ns": 5701.0919,
-          "min_ns": 5701.0919,
-          "max_ns": 5701.0919,
+          "median_ns": 5615.5928,
+          "min_ns": 5615.5928,
+          "max_ns": 5615.5928,
           "samples_ns": [
-            5701.0919
+            5615.5928
           ]
         },
         "delete": {
-          "median_ns": 3130.9134,
-          "min_ns": 3130.9134,
-          "max_ns": 3130.9134,
+          "median_ns": 2996.7543,
+          "min_ns": 2996.7543,
+          "max_ns": 2996.7543,
           "samples_ns": [
-            3130.9134
+            2996.7543
           ]
         }
       }
@@ -100,35 +100,35 @@
       "file_bytes": 821272576,
       "operations": {
         "create": {
-          "median_ns": 8795.5668,
-          "min_ns": 8795.5668,
-          "max_ns": 8795.5668,
+          "median_ns": 8238.1406,
+          "min_ns": 8238.1406,
+          "max_ns": 8238.1406,
           "samples_ns": [
-            8795.5668
+            8238.1406
           ]
         },
         "read_all": {
-          "median_ns": 3778.8688,
-          "min_ns": 3778.8688,
-          "max_ns": 3778.8688,
+          "median_ns": 3889.4773,
+          "min_ns": 3889.4773,
+          "max_ns": 3889.4773,
           "samples_ns": [
-            3778.8688
+            3889.4773
           ]
         },
         "read_by_id": {
-          "median_ns": 7391.8406,
-          "min_ns": 7391.8406,
-          "max_ns": 7391.8406,
+          "median_ns": 7375.2905,
+          "min_ns": 7375.2905,
+          "max_ns": 7375.2905,
           "samples_ns": [
-            7391.8406
+            7375.2905
           ]
         },
         "delete": {
-          "median_ns": 15805.5298,
-          "min_ns": 15805.5298,
-          "max_ns": 15805.5298,
+          "median_ns": 11418.3098,
+          "min_ns": 11418.3098,
+          "max_ns": 11418.3098,
           "samples_ns": [
-            15805.5298
+            11418.3098
           ]
         }
       }
@@ -138,35 +138,35 @@
       "file_bytes": null,
       "operations": {
         "create": {
-          "median_ns": 4253.4115,
-          "min_ns": 4253.4115,
-          "max_ns": 4253.4115,
+          "median_ns": 4833.7736,
+          "min_ns": 4833.7736,
+          "max_ns": 4833.7736,
           "samples_ns": [
-            4253.4115
+            4833.7736
           ]
         },
         "read_all": {
-          "median_ns": 3614.5345,
-          "min_ns": 3614.5345,
-          "max_ns": 3614.5345,
+          "median_ns": 3724.5832,
+          "min_ns": 3724.5832,
+          "max_ns": 3724.5832,
           "samples_ns": [
-            3614.5345
+            3724.5832
           ]
         },
         "read_by_id": {
-          "median_ns": 5909.9332,
-          "min_ns": 5909.9332,
-          "max_ns": 5909.9332,
+          "median_ns": 5988.066,
+          "min_ns": 5988.066,
+          "max_ns": 5988.066,
           "samples_ns": [
-            5909.9332
+            5988.066
           ]
         },
         "delete": {
-          "median_ns": 2880.8056,
-          "min_ns": 2880.8056,
-          "max_ns": 2880.8056,
+          "median_ns": 2813.8201,
+          "min_ns": 2813.8201,
+          "max_ns": 2813.8201,
           "samples_ns": [
-            2880.8056
+            2813.8201
           ]
         }
       }
@@ -176,35 +176,35 @@
       "file_bytes": 821272576,
       "operations": {
         "create": {
-          "median_ns": 8896.3586,
-          "min_ns": 8896.3586,
-          "max_ns": 8896.3586,
+          "median_ns": 7330.2706,
+          "min_ns": 7330.2706,
+          "max_ns": 7330.2706,
           "samples_ns": [
-            8896.3586
+            7330.2706
           ]
         },
         "read_all": {
-          "median_ns": 3671.1015,
-          "min_ns": 3671.1015,
-          "max_ns": 3671.1015,
+          "median_ns": 3821.5802,
+          "min_ns": 3821.5802,
+          "max_ns": 3821.5802,
           "samples_ns": [
-            3671.1015
+            3821.5802
           ]
         },
         "read_by_id": {
-          "median_ns": 7651.5625,
-          "min_ns": 7651.5625,
-          "max_ns": 7651.5625,
+          "median_ns": 7711.3792,
+          "min_ns": 7711.3792,
+          "max_ns": 7711.3792,
           "samples_ns": [
-            7651.5625
+            7711.3792
           ]
         },
         "delete": {
-          "median_ns": 13893.5991,
-          "min_ns": 13893.5991,
-          "max_ns": 13893.5991,
+          "median_ns": 13156.4257,
+          "min_ns": 13156.4257,
+          "max_ns": 13156.4257,
           "samples_ns": [
-            13893.5991
+            13156.4257
           ]
         }
       }
@@ -214,35 +214,35 @@
       "file_bytes": null,
       "operations": {
         "create": {
-          "median_ns": 20011.5644,
-          "min_ns": 20011.5644,
-          "max_ns": 20011.5644,
+          "median_ns": 22788.2529,
+          "min_ns": 22788.2529,
+          "max_ns": 22788.2529,
           "samples_ns": [
-            20011.5644
+            22788.2529
           ]
         },
         "read_all": {
-          "median_ns": 10856.098,
-          "min_ns": 10856.098,
-          "max_ns": 10856.098,
+          "median_ns": 11876.0773,
+          "min_ns": 11876.0773,
+          "max_ns": 11876.0773,
           "samples_ns": [
-            10856.098
+            11876.0773
           ]
         },
         "read_by_id": {
-          "median_ns": 7291.1695,
-          "min_ns": 7291.1695,
-          "max_ns": 7291.1695,
+          "median_ns": 6430.1418,
+          "min_ns": 6430.1418,
+          "max_ns": 6430.1418,
           "samples_ns": [
-            7291.1695
+            6430.1418
           ]
         },
         "delete": {
-          "median_ns": 16437.7682,
-          "min_ns": 16437.7682,
-          "max_ns": 16437.7682,
+          "median_ns": 15583.0976,
+          "min_ns": 15583.0976,
+          "max_ns": 15583.0976,
           "samples_ns": [
-            16437.7682
+            15583.0976
           ]
         }
       }
@@ -252,35 +252,35 @@
       "file_bytes": null,
       "operations": {
         "create": {
-          "median_ns": 210216.7714,
-          "min_ns": 210216.7714,
-          "max_ns": 210216.7714,
+          "median_ns": 231279.888,
+          "min_ns": 231279.888,
+          "max_ns": 231279.888,
           "samples_ns": [
-            210216.7714
+            231279.888
           ]
         },
         "read_all": {
-          "median_ns": 286186.7141,
-          "min_ns": 286186.7141,
-          "max_ns": 286186.7141,
+          "median_ns": 329997.3969,
+          "min_ns": 329997.3969,
+          "max_ns": 329997.3969,
           "samples_ns": [
-            286186.7141
+            329997.3969
           ]
         },
         "read_by_id": {
-          "median_ns": 289026.9665,
-          "min_ns": 289026.9665,
-          "max_ns": 289026.9665,
+          "median_ns": 337845.5876,
+          "min_ns": 337845.5876,
+          "max_ns": 337845.5876,
           "samples_ns": [
-            289026.9665
+            337845.5876
           ]
         },
         "delete": {
-          "median_ns": 15370.2017,
-          "min_ns": 15370.2017,
-          "max_ns": 15370.2017,
+          "median_ns": 15625.9607,
+          "min_ns": 15625.9607,
+          "max_ns": 15625.9607,
           "samples_ns": [
-            15370.2017
+            15625.9607
           ]
         }
       }
@@ -290,35 +290,35 @@
       "file_bytes": 335544320,
       "operations": {
         "create": {
-          "median_ns": 26514.8528,
-          "min_ns": 26514.8528,
-          "max_ns": 26514.8528,
+          "median_ns": 26597.9244,
+          "min_ns": 26597.9244,
+          "max_ns": 26597.9244,
           "samples_ns": [
-            26514.8528
+            26597.9244
           ]
         },
         "read_all": {
-          "median_ns": 10724.0093,
-          "min_ns": 10724.0093,
-          "max_ns": 10724.0093,
+          "median_ns": 12177.7349,
+          "min_ns": 12177.7349,
+          "max_ns": 12177.7349,
           "samples_ns": [
-            10724.0093
+            12177.7349
           ]
         },
         "read_by_id": {
-          "median_ns": 7033.091,
-          "min_ns": 7033.091,
-          "max_ns": 7033.091,
+          "median_ns": 6524.825,
+          "min_ns": 6524.825,
+          "max_ns": 6524.825,
           "samples_ns": [
-            7033.091
+            6524.825
           ]
         },
         "delete": {
-          "median_ns": 17045.5111,
-          "min_ns": 17045.5111,
-          "max_ns": 17045.5111,
+          "median_ns": 16389.908,
+          "min_ns": 16389.908,
+          "max_ns": 16389.908,
           "samples_ns": [
-            17045.5111
+            16389.908
           ]
         }
       }
@@ -328,35 +328,35 @@
       "file_bytes": 335544320,
       "operations": {
         "create": {
-          "median_ns": 229764.4041,
-          "min_ns": 229764.4041,
-          "max_ns": 229764.4041,
+          "median_ns": 241234.4092,
+          "min_ns": 241234.4092,
+          "max_ns": 241234.4092,
           "samples_ns": [
-            229764.4041
+            241234.4092
           ]
         },
         "read_all": {
-          "median_ns": 283700.3518,
-          "min_ns": 283700.3518,
-          "max_ns": 283700.3518,
+          "median_ns": 327104.7031,
+          "min_ns": 327104.7031,
+          "max_ns": 327104.7031,
           "samples_ns": [
-            283700.3518
+            327104.7031
           ]
         },
         "read_by_id": {
-          "median_ns": 284804.2662,
-          "min_ns": 284804.2662,
-          "max_ns": 284804.2662,
+          "median_ns": 328149.5328,
+          "min_ns": 328149.5328,
+          "max_ns": 328149.5328,
           "samples_ns": [
-            284804.2662
+            328149.5328
           ]
         },
         "delete": {
-          "median_ns": 15374.5749,
-          "min_ns": 15374.5749,
-          "max_ns": 15374.5749,
+          "median_ns": 15401.7738,
+          "min_ns": 15401.7738,
+          "max_ns": 15401.7738,
           "samples_ns": [
-            15374.5749
+            15401.7738
           ]
         }
       }
@@ -366,35 +366,35 @@
       "file_bytes": null,
       "operations": {
         "create": {
-          "median_ns": 12440.1236,
-          "min_ns": 12440.1236,
-          "max_ns": 12440.1236,
+          "median_ns": 14038.2635,
+          "min_ns": 14038.2635,
+          "max_ns": 14038.2635,
           "samples_ns": [
-            12440.1236
+            14038.2635
           ]
         },
         "read_all": {
-          "median_ns": 11560.2166,
-          "min_ns": 11560.2166,
-          "max_ns": 11560.2166,
+          "median_ns": 12832.2703,
+          "min_ns": 12832.2703,
+          "max_ns": 12832.2703,
           "samples_ns": [
-            11560.2166
+            12832.2703
           ]
         },
         "read_by_id": {
-          "median_ns": 6652.8138,
-          "min_ns": 6652.8138,
-          "max_ns": 6652.8138,
+          "median_ns": 6099.9061,
+          "min_ns": 6099.9061,
+          "max_ns": 6099.9061,
           "samples_ns": [
-            6652.8138
+            6099.9061
           ]
         },
         "delete": {
-          "median_ns": 10673.5456,
-          "min_ns": 10673.5456,
-          "max_ns": 10673.5456,
+          "median_ns": 11103.05,
+          "min_ns": 11103.05,
+          "max_ns": 11103.05,
           "samples_ns": [
-            10673.5456
+            11103.05
           ]
         }
       }
@@ -404,35 +404,35 @@
       "file_bytes": null,
       "operations": {
         "create": {
-          "median_ns": 109670.0121,
-          "min_ns": 109670.0121,
-          "max_ns": 109670.0121,
+          "median_ns": 124906.8635,
+          "min_ns": 124906.8635,
+          "max_ns": 124906.8635,
           "samples_ns": [
-            109670.0121
+            124906.8635
           ]
         },
         "read_all": {
-          "median_ns": 357596.0461,
-          "min_ns": 357596.0461,
-          "max_ns": 357596.0461,
+          "median_ns": 396043.3388,
+          "min_ns": 396043.3388,
+          "max_ns": 396043.3388,
           "samples_ns": [
-            357596.0461
+            396043.3388
           ]
         },
         "read_by_id": {
-          "median_ns": 365327.6427,
-          "min_ns": 365327.6427,
-          "max_ns": 365327.6427,
+          "median_ns": 396016.3106,
+          "min_ns": 396016.3106,
+          "max_ns": 396016.3106,
           "samples_ns": [
-            365327.6427
+            396016.3106
           ]
         },
         "delete": {
-          "median_ns": 11229.4943,
-          "min_ns": 11229.4943,
-          "max_ns": 11229.4943,
+          "median_ns": 11141.2066,
+          "min_ns": 11141.2066,
+          "max_ns": 11141.2066,
           "samples_ns": [
-            11229.4943
+            11141.2066
           ]
         }
       }
@@ -442,35 +442,35 @@
       "file_bytes": 419430400,
       "operations": {
         "create": {
-          "median_ns": 20554.1401,
-          "min_ns": 20554.1401,
-          "max_ns": 20554.1401,
+          "median_ns": 17882.3857,
+          "min_ns": 17882.3857,
+          "max_ns": 17882.3857,
           "samples_ns": [
-            20554.1401
+            17882.3857
           ]
         },
         "read_all": {
-          "median_ns": 11927.577,
-          "min_ns": 11927.577,
-          "max_ns": 11927.577,
+          "median_ns": 12796.8511,
+          "min_ns": 12796.8511,
+          "max_ns": 12796.8511,
           "samples_ns": [
-            11927.577
+            12796.8511
           ]
         },
         "read_by_id": {
-          "median_ns": 6910.6307,
-          "min_ns": 6910.6307,
-          "max_ns": 6910.6307,
+          "median_ns": 6024.6309,
+          "min_ns": 6024.6309,
+          "max_ns": 6024.6309,
           "samples_ns": [
-            6910.6307
+            6024.6309
           ]
         },
         "delete": {
-          "median_ns": 11506.3511,
-          "min_ns": 11506.3511,
-          "max_ns": 11506.3511,
+          "median_ns": 11090.0618,
+          "min_ns": 11090.0618,
+          "max_ns": 11090.0618,
           "samples_ns": [
-            11506.3511
+            11090.0618
           ]
         }
       }
@@ -480,35 +480,35 @@
       "file_bytes": 419430400,
       "operations": {
         "create": {
-          "median_ns": 125709.4654,
-          "min_ns": 125709.4654,
-          "max_ns": 125709.4654,
+          "median_ns": 135234.1793,
+          "min_ns": 135234.1793,
+          "max_ns": 135234.1793,
           "samples_ns": [
-            125709.4654
+            135234.1793
           ]
         },
         "read_all": {
-          "median_ns": 359962.2487,
-          "min_ns": 359962.2487,
-          "max_ns": 359962.2487,
+          "median_ns": 396434.1616,
+          "min_ns": 396434.1616,
+          "max_ns": 396434.1616,
           "samples_ns": [
-            359962.2487
+            396434.1616
           ]
         },
         "read_by_id": {
-          "median_ns": 363258.1332,
-          "min_ns": 363258.1332,
-          "max_ns": 363258.1332,
+          "median_ns": 395804.2802,
+          "min_ns": 395804.2802,
+          "max_ns": 395804.2802,
           "samples_ns": [
-            363258.1332
+            395804.2802
           ]
         },
         "delete": {
-          "median_ns": 11428.1397,
-          "min_ns": 11428.1397,
-          "max_ns": 11428.1397,
+          "median_ns": 11038.225,
+          "min_ns": 11038.225,
+          "max_ns": 11038.225,
           "samples_ns": [
-            11428.1397
+            11038.225
           ]
         }
       }
@@ -516,18 +516,18 @@
   ],
   "postgresql": {
     "provider": "Npgsql.EntityFrameworkCore.PostgreSQL",
-    "provider_version": "10.0.4.0",
-    "ef_core_version": "10.0.15.0",
-    "server_version": "18.3 (Debian 18.3-1.pgdg13+1)"
+    "provider_version": "11.0.0.0",
+    "ef_core_version": "11.0.0.0",
+    "server_version": "19.0 (Debian 19.0-2.pgdg13+1)"
   },
-  "run_url": "https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47699341341",
-  "source_sha": "747af66ff03f2d94070bc46d582ca4b2f1a4a087",
-  "tree_sha": "49217d585d64910551c73bcb717c4062381a45eb",
-  "date": "2026-12-06",
-  "machine": "Ubuntu 24.04.5 LTS, AMD EPYC 9V74 80-Core Processor, 4 cores, 16 GiB",
+  "run_url": "https://github.com/linksplatform/Comparisons.SQLiteVSDoublets/actions/runs/47711986012",
+  "source_sha": "314bc436b5d6cc41d06e5eabc650eba34461d448",
+  "tree_sha": "1d956477ca5ed16014652284409f2f9041c932e9",
+  "date": "2026-12-07",
+  "machine": "Ubuntu 26.04.1 LTS, AMD EPYC 7763 64-Core Processor, 4 cores, 16 GiB",
   "software": {
     "libraries": {
-      "Platform.Data.Doublets": "1.0.0"
+      "Platform.Data.Doublets": "1.0.1"
     },
     "toolchain": ".NET SDK 11.0.100"
   }

@@ -64,9 +64,9 @@
       },
       "System.Data.SQLite": {
         "type": "Direct",
-        "requested": "[2.0.4, )",
-        "resolved": "2.0.4",
-        "contentHash": "iiawN8l6QBzLZTK2BQRyq/1XmvDONghjvXoDhkkQgPTG8bRIsmIxJV1+Lc75fviNgMnjAE3wxReVJAF7P1hkoQ=="
+        "requested": "[2.0.5, )",
+        "resolved": "2.0.5",
+        "contentHash": "9KWfnTnMN5Mu+jrmA7a32ORM16ZbsN922mss/SMQu1v4hFxhP9W4lixKJFS4YMJszx7hwvJX1IZTQx0b2FlZMg=="
       },
       "Microsoft.Data.Sqlite.Core": {
         "type": "Transitive",

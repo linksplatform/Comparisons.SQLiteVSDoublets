@@ -54,7 +54,7 @@ pip-audit==2.10.1
     # via sqlite-vs-doublets-scripts (pyproject.toml:ci)
 pip-requirements-parser==32.0.1
     # via pip-audit
-platformdirs==4.14.9
+platformdirs==4.14.10
     # via pip-audit
 py-serializable==2.2.0
     # via cyclonedx-python-lib

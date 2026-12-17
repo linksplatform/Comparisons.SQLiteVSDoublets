@@ -5,6 +5,6 @@ edition = "2024"
 rust-version = "1.100.1"
 
 [dependencies]
-rusqlite = { version = "0.43.0", features = ["bundled"] }
+rusqlite = { version = "0.44.0", features = ["bundled"] }
 
 [workspace]

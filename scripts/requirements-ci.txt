@@ -74,7 +74,7 @@ rich==15.0.0
     # via
     #   bandit
     #   pip-audit
-ruff==0.17.6
+ruff==0.17.7
     # via sqlite-vs-doublets-scripts (pyproject.toml:ci)
 sortedcontainers==2.4.0
     # via cyclonedx-python-lib

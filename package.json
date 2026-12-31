@@ -7,7 +7,7 @@
   },
   "devDependencies": {
     "markdownlint-cli": "0.50.1",
-    "secretlint": "14.1.0"
+    "secretlint": "15.1.0"
   },
   "packageManager": "npm@12.2.3",
   "overrides": {
